@@ -48,6 +48,17 @@ public class SkillObject_Base : MonoBehaviour
             {
                 lastTarget = target.transform;
                 Instantiate(onHitVfx, target.transform.position, Quaternion.identity);
+
+                // 技能同样削韧：削韧型 ×2，输出型 ×0.5；完美格挡的倍率加成同样生效
+                Entity_Poise targetPoise = target.GetComponent<Entity_Poise>();
+                if (targetPoise != null)
+                {
+                    Entity_Guard guard = playerStats != null ? playerStats.GetComponent<Entity_Guard>() : null;
+                    float breakBonus = guard != null ? guard.MultiplierBonus : 0f;
+
+                    if (targetPoise.ApplyPoiseDamage(attackData.poiseDamage, breakBonus) && breakBonus > 0f)
+                        guard.ConsumeMultiplierBonus();
+                }
             }
 
             usedElement = element;

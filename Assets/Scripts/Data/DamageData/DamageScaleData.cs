@@ -21,4 +21,12 @@ public class DamageScaleData
     public float shockDuration = 3;
     public float shockDamageScale = 1;
     public float shockCharge = .4f;
+
+    [Header("Poise (破韧)")]
+    [Tooltip("Standard = 普攻；PoiseBreak = 削韧型（伤害×0.6 / 削韧×2）；Damage = 输出型（伤害×1.5 / 削韧×0.5）")]
+    public AttackCategory category = AttackCategory.Standard;
+    [Tooltip("基础削韧值：普攻 12，重击 12.5（×2 后 = 25）")]
+    public float poiseDamage = 12f;
+    [Tooltip("不可格挡：格挡也挡不住，只能躲")]
+    public bool unblockable;
 }

@@ -851,6 +851,7 @@ GameObject:
   - component: {fileID: 1491986315721214162}
   - component: {fileID: 8339757543674283343}
   - component: {fileID: 2316187130949026839}
+  - component: {fileID: 8899001122334400}
   m_Layer: 8
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -1004,6 +1005,9 @@ MonoBehaviour:
     shockDuration: 3
     shockDamageScale: 1
     shockCharge: 0.4
+    poiseDamage: 15
+    category: 0
+    unblockable: 0
   targetCheck: {fileID: 4484963058172476661}
   targetCheckRadius: 1
   whatIsTarget:
@@ -1683,3 +1687,27 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8899001122334400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6409625887082432548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1b2c3d4e5f60718293a4b5c6d7e8f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isPlayer: 0
+  maxPoise: 40
+  poiseRegenDelay: 3
+  poiseRegenRate: 4
+  exhaustionDuration: 3
+  baseBreakMultiplier: 2
+  maxBreakMultiplier: 3
+  immunityAfterBreak: 1.5
+  settlementHealthCap: 0
+  playerBreakDamageMultiplier: 1.5
+  playerBreakStun: 1.2
+  playerBreakImmunity: 4

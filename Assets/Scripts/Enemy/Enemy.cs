@@ -15,6 +15,10 @@ public class Enemy : Entity
     public Enemy_BattleState battleState;
     public Enemy_DeadState deadState;
     public Enemy_StunnedState stunnedState;
+    public Enemy_ExhaustedState exhaustedState;
+
+    [Header("Exhaustion (poise break)")]
+    public float exhaustionDuration { get; private set; } = 3f;
 
     [Header("Battle details")]
     public float battleMoveSpeed = 3;
@@ -72,6 +76,23 @@ public class Enemy : Entity
 
 
     public void EnableCounterWindow(bool enable) => canBeStunned = enable;
+
+    /// <summary>被破韧：进入衰竭状态（无法行动），时长由韧性组件给出。</summary>
+    public void EnterExhaustion(float duration)
+    {
+        exhaustionDuration = Mathf.Max(duration, .1f);
+
+        if (health != null && health.isDead)
+            return;
+
+        if (stateMachine.currentState == deadState)
+            return;
+
+        if (exhaustedState == null)
+            return;
+
+        stateMachine.ChangeState(exhaustedState);
+    }
 
     public override void EntityDeath()
     {

@@ -13,6 +13,8 @@ public class Entity_Health : MonoBehaviour, IDamageable
     private Entity_VFX entityVfx;
     private Entity_Stats entityStats;
     private Entity_DropManager dropManager;
+    private Entity_Poise poise;
+    private Entity_Guard guard;
 
     private bool miniHealthBarActive;
     [SerializeField] protected float currentHealth;
@@ -38,6 +40,8 @@ public class Entity_Health : MonoBehaviour, IDamageable
         entityStats = GetComponent<Entity_Stats>();
         healthBar = GetComponentInChildren<Slider>();
         dropManager = GetComponent<Entity_DropManager>();
+        poise = GetComponent<Entity_Poise>();
+        guard = GetComponent<Entity_Guard>();
 
         SetupHealth();
     }
@@ -61,6 +65,14 @@ public class Entity_Health : MonoBehaviour, IDamageable
 
     public virtual bool TakeDamage(float damage,float elementalDamage,ElementType element,Transform damageDealer)
     {
+        return TakeDamage(new DamageInfo(damage, elementalDamage, element, damageDealer));
+    }
+
+    /// <summary>
+    /// 完整受击流程：闪避 → 格挡 / 完美格挡 → 护甲抗性 → 衰竭银行 或 正常扣血。
+    /// </summary>
+    public virtual bool TakeDamage(DamageInfo info)
+    {
         if (isDead || canTakeDamage == false)
             return false;
 
@@ -70,22 +82,57 @@ public class Entity_Health : MonoBehaviour, IDamageable
             return false;
         }
 
-        Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
+        // 格挡：普通格挡减伤 70%，完美格挡完全免伤并反削对方韧性
+        if (guard != null)
+        {
+            GuardOutcome outcome = guard.Resolve(ref info, out bool _);
+
+            if (outcome == GuardOutcome.Blocked || outcome == GuardOutcome.PerfectBlocked)
+            {
+                lastDamageTaken = 0;
+                poise?.NotifyDamageTaken(0);
+                OnTakingDamage?.Invoke();
+                return false;
+            }
+        }
+
+        Entity_Stats attackerStats = info.dealer != null ? info.dealer.GetComponent<Entity_Stats>() : null;
         float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0;
         float mitigation = entityStats != null ? entityStats.GetArmorMitigation(armorReduction) : 0;
-        float resistance = entityStats != null ? entityStats.GetElementalResistance(element) : 0;
+        float resistance = entityStats != null ? entityStats.GetElementalResistance(info.element) : 0;
 
-        float physicalDamageTaken = damage * (1 - mitigation);
-        float elementalDamageTaken = elementalDamage * (1 - resistance);
+        float physicalDamageTaken = info.physical * (1 - mitigation);
+        float elementalDamageTaken = info.elemental * (1 - resistance);
+        float totalDamage = physicalDamageTaken + elementalDamageTaken;
 
-        TakeKnockback(damageDealer, physicalDamageTaken);
-        ReduceHealth(physicalDamageTaken + elementalDamageTaken);
+        // 衰竭期：伤害全部存进银行，血条不动，等衰竭结束一次性结算
+        if (poise != null && poise.IsExhausted)
+        {
+            poise.BankDamage(totalDamage);
+            lastDamageTaken = 0;
+            poise.NotifyDamageTaken(0);
+            OnTakingDamage?.Invoke();
+            return true;
+        }
 
-        lastDamageTaken = physicalDamageTaken + elementalDamageTaken;
+        if (info.dealer != null)
+            TakeKnockback(info.dealer, totalDamage);
 
+        ReduceHealth(totalDamage);
+
+        lastDamageTaken = totalDamage;
+        poise?.NotifyDamageTaken(totalDamage);
 
         OnTakingDamage?.Invoke();
         return true;
+    }
+
+    public float GetMaxHealthSafe()
+    {
+        if (entityStats != null)
+            return entityStats.GetMaxHealth();
+
+        return Mathf.Max(1f, currentHealth);
     }
 
     public void SetCanTakeDamage(bool canTakeDamage) => this.canTakeDamage = canTakeDamage;

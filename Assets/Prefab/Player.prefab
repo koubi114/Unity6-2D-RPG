@@ -775,6 +775,9 @@ GameObject:
   - component: {fileID: 4422213722905681848}
   - component: {fileID: 2275694716094009475}
   - component: {fileID: 5664621282392904164}
+  - component: {fileID: 8899001122334400}
+  - component: {fileID: 8899001122334401}
+  - component: {fileID: 8899001122334402}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -970,6 +973,9 @@ MonoBehaviour:
     shockDuration: 3
     shockDamageScale: 1
     shockCharge: 0.4
+    poiseDamage: 12
+    category: 0
+    unblockable: 0
   targetCheck: {fileID: 3330104731121551538}
   targetCheckRadius: 1
   whatIsTarget:
@@ -1379,3 +1385,63 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8899001122334400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1b2c3d4e5f60718293a4b5c6d7e8f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isPlayer: 1
+  maxPoise: 80
+  poiseRegenDelay: 2
+  poiseRegenRate: 8
+  exhaustionDuration: 0
+  baseBreakMultiplier: 1.5
+  maxBreakMultiplier: 1.5
+  immunityAfterBreak: 4
+  settlementHealthCap: 0
+  playerBreakDamageMultiplier: 1.5
+  playerBreakStun: 1.2
+  playerBreakImmunity: 4
+--- !u!114 &8899001122334401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b2c3d4e5f60718293a4b5c6d7e8f93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parryWindow: 0.15
+  blockDamageMultiplier: 0.3
+  blockPoiseToAttacker: 8
+  blockSelfPoiseCost: 6
+  parryPoiseToAttacker: 30
+  parrySelfPoiseCost: 1
+  parryEnemyStagger: 0.4
+  parryMultiplierGain: 0.25
+  parryHitStop: 0.07
+--- !u!114 &8899001122334402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b2c3d4e5f60718293a4b5c6d7e8f96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  searchRadius: 2.8
+  bonusMultiplier: 1.25
+  cooldown: 0.5

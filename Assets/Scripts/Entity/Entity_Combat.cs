@@ -8,6 +8,7 @@ public class Entity_Combat : MonoBehaviour
     private Entity_SFX sfx;
     private Entity_VFX vfx;
     private Entity_Stats stats;
+    private Entity_Guard guard;
 
     public DamageScaleData basicAttackScale;
 
@@ -22,6 +23,7 @@ public class Entity_Combat : MonoBehaviour
         vfx = GetComponent<Entity_VFX>();
         sfx = GetComponent<Entity_SFX>();
         stats = GetComponent<Entity_Stats>();
+        guard = GetComponent<Entity_Guard>();
     }
 
     public void PerformAttack()
@@ -37,22 +39,37 @@ public class Entity_Combat : MonoBehaviour
 
             AttackData attackData = stats.GetAttackData(basicAttackScale);
             Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
+            Entity_Health targetHealth = target.GetComponent<Entity_Health>();
 
+            DamageInfo info = DamageInfo.From(attackData, transform);
 
-            float physicalDamage = attackData.phyiscalDamage;
-            float elementalDamage = attackData.elementalDamage;
-            ElementType element = attackData.element;
+            bool hit = targetHealth != null
+                ? targetHealth.TakeDamage(info)
+                : damageable.TakeDamage(info.physical, info.elemental, info.element, transform);
 
-            targetGotHit = damageable.TakeDamage(physicalDamage, elementalDamage, element, transform);
+            targetGotHit |= hit;
 
-            if (element != ElementType.None)
-                statusHandler?.ApplyStatusEffect(element, attackData.effectData);
+            if (attackData.element != ElementType.None)
+                statusHandler?.ApplyStatusEffect(attackData.element, attackData.effectData);
 
-            if (targetGotHit)
+            if (hit)
             {
-                OnDoingPhysicalDamage?.Invoke(physicalDamage);
-                vfx.CreateOnHitVFX(target.transform, attackData.isCrit, element);
+                // 削韧：命中后扣目标韧性，归零则进入衰竭。
+                // 攻击方通过完美格挡攒下的倍率会在破韧瞬间锁定，用掉后清零。
+                Entity_Poise targetPoise = target.GetComponent<Entity_Poise>();
+                if (targetPoise != null)
+                {
+                    float breakBonus = guard != null ? guard.MultiplierBonus : 0f;
+                    if (targetPoise.ApplyPoiseDamage(attackData.poiseDamage, breakBonus) && breakBonus > 0f)
+                        guard.ConsumeMultiplierBonus();
+                }
+
+                OnDoingPhysicalDamage?.Invoke(attackData.phyiscalDamage);
+                vfx.CreateOnHitVFX(target.transform, attackData.isCrit, attackData.element);
                 sfx?.PlayAttackHit();
+
+                if (targetHealth != null && targetHealth.lastDamageTaken > 0)
+                    CombatFeel.Number(target.transform.position + Vector3.up * .8f, targetHealth.lastDamageTaken);
             }
         }
 

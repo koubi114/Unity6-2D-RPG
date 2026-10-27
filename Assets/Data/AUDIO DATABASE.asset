@@ -21,6 +21,22 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: bed79f9abf73b3d4e897e59d5230985d, type: 3}
     maxVolume: 0.683
+  - audioName: poise_break
+    clips:
+    - {fileID: 8300000, guid: 7a1000000000000000000000000000a1, type: 3}
+    maxVolume: 0.9
+  - audioName: settlement_impact
+    clips:
+    - {fileID: 8300000, guid: 7a1000000000000000000000000000a2, type: 3}
+    maxVolume: 1.0
+  - audioName: guard_block
+    clips:
+    - {fileID: 8300000, guid: 7a1000000000000000000000000000a3, type: 3}
+    maxVolume: 0.7
+  - audioName: guard_perfect
+    clips:
+    - {fileID: 8300000, guid: 7a1000000000000000000000000000a4, type: 3}
+    maxVolume: 0.85
   uiAudio:
   - audioName: button_click
     clips:
