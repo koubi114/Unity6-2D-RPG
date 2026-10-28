@@ -5,6 +5,7 @@ public class Enemy_BattleState : EnemyState
     private Transform player;
     private Transform lastTarget;
     private float lastTimeWasInBattle;
+    private Enemy_EliteCombat eliteCombat;
 
     public Enemy_BattleState(Enemy enemy, StateMachine stateMachine, string animBoolName) : base(enemy, stateMachine, animBoolName)
     {
@@ -15,6 +16,8 @@ public class Enemy_BattleState : EnemyState
     {
         base.Enter();
         UpdateBattleTimer();
+
+        eliteCombat = enemy.GetComponent<Enemy_EliteCombat>();
 
         if(player == null)
             player = enemy.GetPlayerReference();
@@ -41,7 +44,13 @@ public class Enemy_BattleState : EnemyState
             stateMachine.ChangeState(enemy.idleState);
 
         if (WithinAttackRange() && enemy.PlayerDetected())
-            stateMachine.ChangeState(enemy.attackState);
+        {
+            // 精英在连段冷却里就贴着玩家慢慢挪，不出手（= 技能释放频率低）
+            if (eliteCombat != null && eliteCombat.CanAttack == false)
+                enemy.SetVelocity(enemy.GetBattleMoveSpeed() * .35f * DirectionToPlayer(), rb.linearVelocity.y);
+            else
+                stateMachine.ChangeState(enemy.attackState);
+        }
         else
             enemy.SetVelocity(enemy.GetBattleMoveSpeed() * DirectionToPlayer(), rb.linearVelocity.y);
     }

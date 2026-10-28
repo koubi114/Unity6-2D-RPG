@@ -132,8 +132,8 @@ public class Entity_Guard : MonoBehaviour
             if (attackerBroke == false)
                 ApplyStagger(info.dealer, parryEnemyStagger);
 
-            CombatFeel.PerfectBlock(transform.position);
-            HitStop.Trigger(parryHitStop, .05f);
+            CombatFeel.PerfectBlock(transform.position, info.heavy);
+            HitStop.Trigger(info.heavy ? Mathf.Max(parryHitStop, .1f) : parryHitStop, .05f);
             Flash(new Color(1f, .95f, .55f), .18f);
 
             return GuardOutcome.PerfectBlocked;

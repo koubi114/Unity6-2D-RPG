@@ -37,9 +37,12 @@ public struct DamageInfo
     public float poiseDamage;
     public AttackCategory category;
     public bool unblockable;
+    /// <summary>重击：完美格挡时用「铛」的音效与更重的反馈。</summary>
+    public bool heavy;
 
     public DamageInfo(float physical, float elemental, ElementType element, Transform dealer,
-        float poiseDamage = 0, AttackCategory category = AttackCategory.Standard, bool unblockable = false)
+        float poiseDamage = 0, AttackCategory category = AttackCategory.Standard, bool unblockable = false,
+        bool heavy = false)
     {
         this.physical = physical;
         this.elemental = elemental;
@@ -48,11 +51,12 @@ public struct DamageInfo
         this.poiseDamage = poiseDamage;
         this.category = category;
         this.unblockable = unblockable;
+        this.heavy = heavy;
     }
 
     public static DamageInfo From(AttackData data, Transform dealer)
     {
         return new DamageInfo(data.phyiscalDamage, data.elementalDamage, data.element,
-            dealer, data.poiseDamage, data.category, data.unblockable);
+            dealer, data.poiseDamage, data.category, data.unblockable, data.heavyAttack);
     }
 }

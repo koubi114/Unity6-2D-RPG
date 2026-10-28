@@ -14,6 +14,9 @@ public class AttackData
     public AttackCategory category;
     public bool unblockable;
 
+    [Header("Heavy")]
+    public bool heavyAttack;
+
     public ElementalEffectData effectData;
 
 
@@ -28,6 +31,7 @@ public class AttackData
         poiseDamage = scaleData.poiseDamage * poiseMultiplier;
         category = scaleData.category;
         unblockable = scaleData.unblockable;
+        heavyAttack = scaleData.heavyAttack;
 
         effectData = new ElementalEffectData(entityStats, scaleData);
     }

@@ -12,6 +12,9 @@ public class Entity : MonoBehaviour
     public Entity_SFX sfx { get; private set; }
     protected StateMachine stateMachine;
 
+    /// <summary>给精英攻击导演之类的组件换状态用。</summary>
+    public StateMachine StateMachineRef => stateMachine;
+
 
     private bool facingRight = true;
     public int facingDir { get; private set; } = 1;

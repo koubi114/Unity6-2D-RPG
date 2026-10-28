@@ -29,4 +29,8 @@ public class DamageScaleData
     public float poiseDamage = 12f;
     [Tooltip("不可格挡：格挡也挡不住，只能躲")]
     public bool unblockable;
+
+    [Header("Heavy")]
+    [Tooltip("重击：被完美格挡时播放「铛」而不是「叮」，顿帧也更重")]
+    public bool heavyAttack;
 }

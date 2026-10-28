@@ -37,6 +37,10 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 7a1000000000000000000000000000a4, type: 3}
     maxVolume: 0.85
+  - audioName: guard_perfect_heavy
+    clips:
+    - {fileID: 8300000, guid: 7a1000000000000000000000000000a5, type: 3}
+    maxVolume: 0.95
   uiAudio:
   - audioName: button_click
     clips:

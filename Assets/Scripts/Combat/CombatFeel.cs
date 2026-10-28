@@ -47,6 +47,7 @@ public static class CombatFeel
     public const string SfxSettle = "settlement_impact";
     public const string SfxBlock = "guard_block";
     public const string SfxParry = "guard_perfect";
+    public const string SfxParryHeavy = "guard_perfect_heavy";
 
     public static void PoiseBreak(Entity_Poise poise, float multiplier)
     {
@@ -91,8 +92,16 @@ public static class CombatFeel
         CombatHUD.PopText(position + Vector3.up * .9f, "格挡", PopStyle.Block);
     }
 
-    public static void PerfectBlock(Vector3 position)
+    public static void PerfectBlock(Vector3 position, bool heavy = false)
     {
+        if (heavy)
+        {
+            CameraShaker.Shake(.32f, .2f);
+            PlaySfx(SfxParryHeavy);
+            CombatHUD.PopText(position + Vector3.up * 1f, "完美格挡·重击", PopStyle.Perfect);
+            return;
+        }
+
         CameraShaker.Shake(.16f, .1f);
         PlaySfx(SfxParry);
         CombatHUD.PopText(position + Vector3.up * 1f, "完美格挡", PopStyle.Perfect);
