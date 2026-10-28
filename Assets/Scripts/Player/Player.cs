@@ -34,6 +34,7 @@ public class Player : Entity
     public Player_CounterAttackState counterAttackState { get; private set; }
     public Player_SwordThrowState swordThrowState { get; private set; }
     public Player_DomainExpansionState domainExpansionState { get; private set; }
+    public Player_BlockState blockState { get; private set; }
 
     #endregion
 
@@ -93,6 +94,7 @@ public class Player : Entity
         counterAttackState = new Player_CounterAttackState(this, stateMachine, "counterAttack");
         swordThrowState = new Player_SwordThrowState(this, stateMachine, "swordThrow");
         domainExpansionState = new Player_DomainExpansionState(this, stateMachine, "jumpFall");
+        blockState = new Player_BlockState(this, stateMachine, "counterAttack");
     }
 
     protected override void Start()
@@ -102,6 +104,27 @@ public class Player : Entity
     }
 
     public void TeleportPlayer(Vector3 position) => transform.position = position;
+
+    /// <summary>进入格挡姿态（仅地面生效）。</summary>
+    public void EnterBlockState()
+    {
+        if (blockState == null || groundDetected == false)
+            return;
+
+        if (stateMachine.currentState == blockState || stateMachine.currentState == deadState)
+            return;
+
+        stateMachine.ChangeState(blockState);
+    }
+
+    /// <summary>松开格挡，回到地面/下落状态。</summary>
+    public void ExitBlockState()
+    {
+        if (blockState == null || stateMachine.currentState != blockState)
+            return;
+
+        stateMachine.ChangeState(groundDetected ? (EntityState)idleState : fallState);
+    }
 
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {

@@ -12,29 +12,21 @@ public class Player_Finisher : MonoBehaviour
     [SerializeField] private float bonusMultiplier = 1.25f;
     [SerializeField] private float cooldown = .5f;
 
-    private InputAction finisherAction;
     private float lastUseTime = -99f;
 
-    private void Awake()
+    private void Update()
     {
-        finisherAction = new InputAction("Finisher", InputActionType.Button);
-        finisherAction.AddBinding("<Keyboard>/z");
-        finisherAction.AddBinding("<Mouse>/middleButton");
-    }
+        Keyboard kb = Keyboard.current;
+        if (kb != null && kb.zKey.wasPressedThisFrame)
+        {
+            TryFinish();
+            return;
+        }
 
-    private void OnEnable()
-    {
-        finisherAction.performed += OnFinisherPressed;
-        finisherAction.Enable();
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.middleButton.wasPressedThisFrame)
+            TryFinish();
     }
-
-    private void OnDisable()
-    {
-        finisherAction.performed -= OnFinisherPressed;
-        finisherAction.Disable();
-    }
-
-    private void OnFinisherPressed(InputAction.CallbackContext ctx) => TryFinish();
 
     public void TryFinish()
     {

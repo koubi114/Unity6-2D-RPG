@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// 玩家格挡 / 完美格挡。
-/// 按住 X（或 左Ctrl）进入格挡；按下后的 0.15s 内被命中判定为完美格挡。
+/// 按住 X（或 左Ctrl）进入格挡姿态；按下的 0.15s 内被命中判定为完美格挡。
 /// 完美格挡是「投资」：给破韧倍率 +0.25，并大幅削敌人韧性。
 /// </summary>
 public class Entity_Guard : MonoBehaviour
@@ -26,15 +26,22 @@ public class Entity_Guard : MonoBehaviour
     [SerializeField] private float maxMultiplierBonus = 1f;
     [SerializeField] private float parryHitStop = .07f;
 
-    private InputAction blockAction;
+    [Header("Animation / VFX")]
+    [Tooltip("按下后先播放多少秒举剑动作再定格（0 = 立刻定格）")]
+    [SerializeField] private float blockPoseDelay = .12f;
+    [SerializeField] private bool showBlockShield = true;
+
     private Entity_Poise poise;
+    private Player player;
     private SpriteRenderer[] sprites;
+    private SpriteRenderer shield;
     private Coroutine flashCo;
 
     private float guardStartedAt = -99f;
     private bool perfectAvailable;
 
     public bool IsGuarding { get; private set; }
+    public float BlockPoseDelay => blockPoseDelay;
     public bool PerfectWindowOpen => IsGuarding && perfectAvailable &&
                                      Time.time - guardStartedAt <= parryWindow;
 
@@ -46,44 +53,45 @@ public class Entity_Guard : MonoBehaviour
     private void Awake()
     {
         poise = GetComponent<Entity_Poise>();
+        player = GetComponent<Player>();
         sprites = GetComponentsInChildren<SpriteRenderer>();
 
-        blockAction = new InputAction("Block", InputActionType.Button);
-        blockAction.AddBinding("<Keyboard>/x");
-        blockAction.AddBinding("<Keyboard>/leftCtrl");
-    }
-
-    private void OnEnable()
-    {
-        blockAction.performed += OnBlockPressed;
-        blockAction.canceled += OnBlockReleased;
-        blockAction.Enable();
-    }
-
-    private void OnDisable()
-    {
-        blockAction.performed -= OnBlockPressed;
-        blockAction.canceled -= OnBlockReleased;
-        blockAction.Disable();
-    }
-
-    private void OnBlockPressed(InputAction.CallbackContext ctx)
-    {
-        IsGuarding = true;
-        guardStartedAt = Time.time;
-        perfectAvailable = true;
-    }
-
-    private void OnBlockReleased(InputAction.CallbackContext ctx)
-    {
-        IsGuarding = false;
-        perfectAvailable = false;
+        if (showBlockShield)
+            BuildShield();
     }
 
     private void Update()
     {
+        bool held = IsBlockHeld();
+
+        if (held && IsGuarding == false)
+        {
+            IsGuarding = true;
+            guardStartedAt = Time.time;
+            perfectAvailable = true;
+            player?.EnterBlockState();
+        }
+        else if (held == false && IsGuarding)
+        {
+            IsGuarding = false;
+            perfectAvailable = false;
+            player?.ExitBlockState();
+        }
+
         if (IsGuarding && perfectAvailable && Time.time - guardStartedAt > parryWindow)
             perfectAvailable = false;
+
+        UpdateShield();
+    }
+
+    /// <summary>直接读键盘状态：比运行时 InputAction 少一层设备注册时序问题。</summary>
+    private static bool IsBlockHeld()
+    {
+        Keyboard kb = Keyboard.current;
+        if (kb == null)
+            return false;
+
+        return kb.xKey.isPressed || kb.leftCtrlKey.isPressed;
     }
 
     /// <summary>
@@ -152,6 +160,69 @@ public class Entity_Guard : MonoBehaviour
         Enemy enemy = attacker.GetComponent<Enemy>();
         if (enemy != null)
             enemy.EnterExhaustion(Mathf.Max(duration, .2f));
+    }
+
+    // ------------------------------------------------------------------ shield
+
+    private void BuildShield()
+    {
+        const int size = 64;
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = (x - (size - 1) * .5f) / ((size - 1) * .5f);
+                float dy = (y - (size - 1) * .5f) / ((size - 1) * .5f);
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+
+                float ring = Mathf.Clamp01(1f - Mathf.Abs(d - .74f) / .26f);
+                float glow = Mathf.Clamp01(1f - d) * .18f;
+                float a = Mathf.Clamp01(ring * ring * .85f + glow);
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+            }
+        }
+
+        tex.Apply();
+
+        var go = new GameObject("BlockShield");
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = new Vector3(.55f, .05f, 0f);
+        go.transform.localScale = Vector3.one * 1.15f;
+
+        var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(.5f, .5f), size);
+        shield = go.AddComponent<SpriteRenderer>();
+        shield.sprite = sprite;
+        shield.color = new Color(.55f, .82f, 1f, 0f);
+
+        var sr = GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            shield.sortingLayerID = sr.sortingLayerID;
+            shield.sortingOrder = sr.sortingOrder + 1;
+        }
+
+        go.SetActive(false);
+    }
+
+    private void UpdateShield()
+    {
+        if (shield == null)
+            return;
+
+        if (shield.gameObject.activeSelf != IsGuarding)
+            shield.gameObject.SetActive(IsGuarding);
+
+        if (!IsGuarding)
+            return;
+
+        float alpha = .28f + Mathf.Sin(Time.time * 6f) * .08f;
+        Color c = shield.color;
+        c.a = alpha;
+        shield.color = c;
     }
 
     private void Flash(Color color, float duration)
