@@ -486,7 +486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u52C7\u6C14"
+  m_text: "\u786C\u6838\u884C\u52A8"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5d421d1b4b334394d99ed6c5fd68ea0f, type: 2}
   m_sharedMaterial: {fileID: -3169604187400289940, guid: 5d421d1b4b334394d99ed6c5fd68ea0f, type: 2}
