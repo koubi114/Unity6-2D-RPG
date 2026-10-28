@@ -23,68 +23,68 @@ public class UI_StatToolTip : UI_ToolTip
     {
         switch (type)
         {
-            // Major Attributes
+            // 主要属性
             case StatType.Strength:
-                return "Increases physical damage by 1 per point." +
-                       "\n Increases critical power by 0.5% per point.";
+                return "每点提升 1 点物理伤害。" +
+                       "\n每点提升 0.5% 暴击伤害。";
             case StatType.Agility:
-                return "Increases critical chance by 0.3% per point." +
-                       "\n Increases evasion by 0.5% per point.";
+                return "每点提升 0.3% 暴击率。" +
+                       "\n每点提升 0.5% 闪避。";
             case StatType.Intelligence:
-                return "Increases elemental resistances by 0.5% per point." +
-                        "\n Adds 1 elemental damage per point as a bonus. " +
-                        "\n If all elements have 0 damage, the bonus will not be applied.";
+                return "每点提升 0.5% 元素抗性。" +
+                        "\n每点额外提供 1 点元素伤害。" +
+                        "\n若三种元素伤害都为 0，该加成不生效。";
             case StatType.Vitality:
-                return "Increases maximum health by 5 per point" +
-                       "\n Increases armor by 1 per point.";
+                return "每点提升 5 点最大生命。" +
+                       "\n每点提升 1 点护甲。";
 
-            // Physical Damage
+            // 物理伤害
             case StatType.Damage:
-                return "Determines the physical damage of your attacks.";
+                return "决定你攻击的物理伤害。";
             case StatType.CritChance:
-                return "Chance for your attacks to critically strike.";
+                return "攻击造成暴击的概率。";
             case StatType.CritPower:
-                return "Increases the damage dealt by critical strikes.";
+                return "提升暴击造成的伤害。";
             case StatType.ArmorReduction:
-                return "Percent of armor that will be ignored by your attacks.";
+                return "攻击无视目标护甲的百分比。";
             case StatType.AttackSpeed:
-                return "Determines how quickly you can attack.";
+                return "决定你的攻击速度。";
 
-            // Defense
+            // 防御
             case StatType.MaxHealth:
-                return "Determines how much total health you have.";
+                return "决定你的生命上限。";
             case StatType.HealthRegen:
-                return "Amount of health restored per second.";
+                return "每秒恢复的生命值。";
             case StatType.Armor:
-                return "Reduces incoming physical damage."
-                    + "\n Armor mitigation is Limited at 85%."
-                    + "Current mitigation is: " + playerStats.GetArmorMitigation(0) * 100 + "%.";
+                return "减少受到的物理伤害。"
+                    + "\n护甲减伤上限为 85%。"
+                    + "当前减伤：" + playerStats.GetArmorMitigation(0) * 100 + "%。";
             case StatType.Evasion:
-                return "Chance to completely avoid attacks." + "\n Limited at 85%.";
+                return "完全躲避攻击的概率。" + "\n上限 85%。";
 
-            // Elemental Damage
+            // 元素伤害
             case StatType.IceDamage:
-                return "Determines the ice damage of your attacks.";
+                return "决定你攻击的冰霜伤害。";
             case StatType.FireDamage:
-                return "Determines the fire damage of your attacks.";
+                return "决定你攻击的火焰伤害。";
             case StatType.LightningDamage:
-                return "Determines the lightning damage of your attacks.";
+                return "决定你攻击的雷电伤害。";
             case StatType.ElementalDamage:
                 return
-                    "Elemental damage combines all three elements. " +
-                    "\n The highest element applies corresponding element status effect and full damage. " +
-                    "\n The other two elements contribute 50% of their damage as a bonus.";
+                    "元素伤害综合三种元素。" +
+                    "\n伤害最高的元素会附带对应的元素状态并造成全额伤害。" +
+                    "\n另外两种元素按 50% 伤害作为加成。";
 
-            // Elemental Resistances
+            // 元素抗性
             case StatType.IceResistance:
-                return "Reduces ice damage taken.";
+                return "减少受到的冰霜伤害。";
             case StatType.FireResistance:
-                return "Reduces fire damage taken.";
+                return "减少受到的火焰伤害。";
             case StatType.LightningResistance:
-                return "Reduces lightning damage taken.";
+                return "减少受到的雷电伤害。";
 
             default:
-                return "No tooltip avalible for this stat.";
+                return "该属性暂无说明。";
         }
     }
 }

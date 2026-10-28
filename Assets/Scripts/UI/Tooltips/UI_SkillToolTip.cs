@@ -43,7 +43,7 @@ public class UI_SkillToolTip : UI_ToolTip
 
         skillName.text = skillData.displayName;
         skillDescription.text = skillData.description;
-        skillCooldown.text = "Cooldown: "+ skillData.upgradeData.cooldown + " s.";
+        skillCooldown.text = "冷却：" + skillData.upgradeData.cooldown + " 秒";
 
         if (node == null)
         {

@@ -147,32 +147,31 @@ public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         switch (type)
         {
-            case StatType.MaxHealth: return "Max Health";
-            case StatType.HealthRegen: return "Health Regeneration";
-            case StatType.Armor: return "Armor";
-            case StatType.Evasion: return "Evasion";
+            case StatType.MaxHealth: return "最大生命";
+            case StatType.HealthRegen: return "生命回复";
+            case StatType.Armor: return "护甲";
+            case StatType.Evasion: return "闪避";
 
-            case StatType.Strength: return "Strength";
-            case StatType.Agility: return "Agility";
-            case StatType.Intelligence: return "Intelligence";
-            case StatType.Vitality: return "Vitality";
+            case StatType.Strength: return "力量";
+            case StatType.Agility: return "敏捷";
+            case StatType.Intelligence: return "智力";
+            case StatType.Vitality: return "体质";
 
-            case StatType.AttackSpeed: return "Attack Speed";
-            case StatType.Damage: return "Damage";
-            case StatType.CritChance: return "Critical Chance";
-            case StatType.CritPower: return "Critical Power";
-            case StatType.ArmorReduction: return "Armor Reduction";
+            case StatType.AttackSpeed: return "攻击速度";
+            case StatType.Damage: return "伤害";
+            case StatType.CritChance: return "暴击率";
+            case StatType.CritPower: return "暴击伤害";
+            case StatType.ArmorReduction: return "护甲穿透";
 
-            case StatType.FireDamage: return "Fire Damage";
-            case StatType.IceDamage: return "Ice Damage";
-            case StatType.LightningDamage: return "Lightning Damage";
-            case StatType.ElementalDamage: return "Elemental Damage";
+            case StatType.FireDamage: return "火焰伤害";
+            case StatType.IceDamage: return "冰霜伤害";
+            case StatType.LightningDamage: return "雷电伤害";
+            case StatType.ElementalDamage: return "元素伤害";
 
-            case StatType.IceResistance: return "Ice Resistance";
-            case StatType.FireResistance: return "Fire Resistance";
-            case StatType.LightningResistance: return "Lightning Resistance";
-            default: return "Unknown Stat";
+            case StatType.IceResistance: return "冰霜抗性";
+            case StatType.FireResistance: return "火焰抗性";
+            case StatType.LightningResistance: return "雷电抗性";
+            default: return "未知属性";
         }
     }
-
 }
