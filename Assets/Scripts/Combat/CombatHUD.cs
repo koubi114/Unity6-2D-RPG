@@ -23,6 +23,8 @@ public class CombatHUD : MonoBehaviour
     private Entity_Guard playerGuard;
     private BarWidget playerBar;
     private TextMeshProUGUI playerLabel;
+    private TextMeshProUGUI levelLabel;
+    private BarWidget levelBar;
 
     private class BarWidget
     {
@@ -140,6 +142,22 @@ public class CombatHUD : MonoBehaviour
         playerLabel.rectTransform.anchoredPosition = new Vector2(0, -10);
         playerLabel.rectTransform.sizeDelta = new Vector2(320, 20);
         playerLabel.text = "韧性";
+
+        // 等级 / 经验（在韧性条上方）
+        levelLabel = NewText("LevelLabel", root, 17, TextAlignmentOptions.TopLeft);
+        levelLabel.rectTransform.anchorMin = new Vector2(0, 1);
+        levelLabel.rectTransform.anchorMax = new Vector2(0, 1);
+        levelLabel.rectTransform.pivot = new Vector2(0, 1);
+        levelLabel.rectTransform.anchoredPosition = new Vector2(35, -40);
+        levelLabel.rectTransform.sizeDelta = new Vector2(320, 22);
+        levelLabel.text = "Lv 1";
+
+        levelBar = CreateBar(root, 320f, new Color(.12f, .12f, .16f), new Color(.45f, .85f, .95f));
+        levelBar.rect.anchorMin = new Vector2(0, 1);
+        levelBar.rect.anchorMax = new Vector2(0, 1);
+        levelBar.rect.pivot = new Vector2(0, 1);
+        levelBar.rect.anchoredPosition = new Vector2(35, -64);
+        levelBar.poiseFill.fillAmount = 0f;
     }
 
     private void CreateEnemyWidget(Entity_Poise poise)
@@ -226,6 +244,25 @@ public class CombatHUD : MonoBehaviour
         UpdatePlayerBar();
         UpdateEnemyBars();
         UpdatePops();
+        UpdateLevelBar();
+    }
+
+    private void UpdateLevelBar()
+    {
+        if (levelLabel == null || levelBar == null)
+            return;
+
+        var xp = Player.instance != null ? Player.instance.GetComponent<Player_Experience>() : null;
+
+        if (xp == null)
+        {
+            levelLabel.text = string.Empty;
+            levelBar.poiseFill.fillAmount = 0f;
+            return;
+        }
+
+        levelLabel.text = $"Lv {xp.Level}    XP {xp.CurrentXp}/{xp.XpToNext}";
+        levelBar.poiseFill.fillAmount = xp.Progress;
     }
 
     private void UpdatePlayerBar()

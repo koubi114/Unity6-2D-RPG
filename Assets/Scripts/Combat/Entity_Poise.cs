@@ -56,6 +56,7 @@ public class Entity_Poise : MonoBehaviour
     private float stateTimer;
     private float regenTimer;
     private float lockedMultiplier;
+    private float baseMaxPoise;
     private PoiseState state = PoiseState.Stable;
 
     public bool IsPlayer => isPlayer;
@@ -93,6 +94,7 @@ public class Entity_Poise : MonoBehaviour
 
         currentPoise = maxPoise;
         lockedMultiplier = baseBreakMultiplier;
+        baseMaxPoise = maxPoise;
     }
 
     private void Start()
@@ -278,6 +280,14 @@ public class Entity_Poise : MonoBehaviour
         bankedDamage = 0;
         state = PoiseState.Immune;
         stateTimer = 999f;
+        RaiseChanged();
+    }
+
+    /// <summary>等级成长用：在基础韧性之上加一个固定加成（重复调用会覆盖，不会叠加）。</summary>
+    public void ApplyMaxPoiseBonus(float bonus)
+    {
+        maxPoise = Mathf.Max(1f, baseMaxPoise + bonus);
+        currentPoise = maxPoise;
         RaiseChanged();
     }
 

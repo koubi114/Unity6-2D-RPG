@@ -779,6 +779,7 @@ GameObject:
   - component: {fileID: 8899001122334400}
   - component: {fileID: 8899001122334401}
   - component: {fileID: 8899001122334402}
+  - component: {fileID: 5741427258325204959}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1239,6 +1240,25 @@ MonoBehaviour:
   searchRadius: 2.8
   bonusMultiplier: 1.25
   cooldown: 0.5
+--- !u!114 &5741427258325204959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29b17a85bf81ccf4680c9cccee9b05cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player_Experience
+  level: 1
+  currentXp: 0
+  xpToNext: 20
+  xpGrowth: 1.25
+  healthPerLevel: 10
+  damagePerLevel: 1
+  poisePerLevel: 2
 --- !u!1 &8089002270287890189
 GameObject:
   m_ObjectHideFlags: 0

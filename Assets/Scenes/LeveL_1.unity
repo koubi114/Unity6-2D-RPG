@@ -2262,6 +2262,10 @@ MonoBehaviour:
   doubleWeight: 0.3
   tripleWeight: 0.2
   heavyWeight: 0.15
+  enrageHealthPercent: 0.3
+  enrageCooldownMultiplier: 0.55
+  enrageAnimSpeed: 1.2
+  enrageMoveMultiplier: 1.3
   giveUpDistance: 5
   behindAwarenessDistance: 4.5
   debugLogs: 1
@@ -74697,6 +74701,10 @@ MonoBehaviour:
   doubleWeight: 0.3
   tripleWeight: 0.2
   heavyWeight: 0.15
+  enrageHealthPercent: 0.3
+  enrageCooldownMultiplier: 0.55
+  enrageAnimSpeed: 1.2
+  enrageMoveMultiplier: 1.3
   giveUpDistance: 5
   behindAwarenessDistance: 4.5
   debugLogs: 1

@@ -6,6 +6,10 @@ public class Enemy : Entity
     [Header("Quest Info")]
     public string questTargetId;
 
+    [Header("Experience")]
+    [Tooltip("死亡时给玩家的经验值")]
+    public int experienceReward = 10;
+
 
     public Entity_Stats stats { get; private set; }
     public Enemy_Health health { get; private set; }
@@ -99,6 +103,10 @@ public class Enemy : Entity
         base.EntityDeath();
 
         stateMachine.ChangeState(deadState);
+
+        // 给玩家经验（没有经验组件时静默跳过）
+        if (experienceReward > 0 && Player.instance != null)
+            Player.instance.GetComponent<Player_Experience>()?.AddXp(experienceReward);
     }
 
     private void HandlePlayerDeath()

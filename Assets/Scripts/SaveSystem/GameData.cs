@@ -30,6 +30,11 @@ public class GameData
     public string lastScenePlayed;
     public Vector3 lastPlayerPosition;
 
+    // 经验 / 等级
+    public int playerLevel = 1;
+    public int playerXp;
+    public int playerXpToNext;
+
     public GameData()
     {
         inventory = new SerializableDictionary<string, int>();

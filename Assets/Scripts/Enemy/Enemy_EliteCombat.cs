@@ -60,6 +60,13 @@ public class Enemy_EliteCombat : MonoBehaviour
     [Range(0f, 1f)][SerializeField] private float tripleWeight = .2f;
     [Range(0f, 1f)][SerializeField] private float heavyWeight = .15f;
 
+    [Header("Boss enrage（血量低于阈值狂暴）")]
+    [Tooltip("0.3 = 30% 血触发，只触发一次")]
+    [Range(0f, 1f)][SerializeField] private float enrageHealthPercent = .3f;
+    [SerializeField] private float enrageCooldownMultiplier = .55f;
+    [SerializeField] private float enrageAnimSpeed = 1.2f;
+    [SerializeField] private float enrageMoveMultiplier = 1.3f;
+
     [Header("Behaviour")]
     [Tooltip("玩家跑出这个距离就收手，不追")]
     [SerializeField] private float giveUpDistance = 5f;
@@ -79,6 +86,7 @@ public class Enemy_EliteCombat : MonoBehaviour
     private Coroutine patternCo;
     private float nextAttackTime;
     private Pattern lastPattern = Pattern.Single;
+    private bool enraged;
 
     public bool IsPatternRunning { get; private set; }
     public Pattern LastPattern => lastPattern;
@@ -120,7 +128,12 @@ public class Enemy_EliteCombat : MonoBehaviour
 
     private void Update()
     {
-        if (IsPatternRunning || health == null || health.isDead)
+        if (health == null || health.isDead)
+            return;
+
+        CheckEnrage();
+
+        if (IsPatternRunning)
             return;
 
         // 出手/受击/死亡动作中不转身
@@ -141,6 +154,45 @@ public class Enemy_EliteCombat : MonoBehaviour
             return;
 
         enemy.HandleFlip(dx);
+    }
+
+    // ------------------------------------------------------------------ enrage
+
+    private void CheckEnrage()
+    {
+        if (isBoss == false || enraged)
+            return;
+
+        if (health.GetHealthPercent() > enrageHealthPercent)
+            return;
+
+        Enrage();
+    }
+
+    private void Enrage()
+    {
+        enraged = true;
+
+        cooldownMin *= enrageCooldownMultiplier;
+        cooldownMax *= enrageCooldownMultiplier;
+
+        if (enemy != null)
+        {
+            enemy.moveSpeed *= enrageMoveMultiplier;
+            enemy.battleMoveSpeed *= enrageMoveMultiplier;
+        }
+
+        foreach (var sr in GetComponentsInChildren<SpriteRenderer>(true))
+            sr.color = new Color(1f, .34f, .3f, sr.color.a);
+
+        CameraShaker.Shake(.5f, .35f);
+        HitStop.Trigger(.12f, .05f);
+
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayGlobalSFX("poise_break");
+
+        StartCoroutine(ShockwaveCo(transform.position));
+        Log($"ENRAGE at {health.GetHealthPercent():P0} hp, cooldown x{enrageCooldownMultiplier}");
     }
 
     // ------------------------------------------------------------------ pattern
@@ -235,10 +287,10 @@ public class Enemy_EliteCombat : MonoBehaviour
             clipTime = heavyWindupSpeed * swing.windup;
         }
 
-        anim.speed = swing.speed;
+        anim.speed = swing.speed * (enraged ? enrageAnimSpeed : 1f);
 
         float remaining = Mathf.Max(0f, hitTime - clipTime);
-        yield return new WaitForSeconds(remaining / Mathf.Max(.01f, swing.speed));
+        yield return new WaitForSeconds(remaining / Mathf.Max(.01f, anim.speed));
 
         Log($"swing {index + 1} hit heavy={swing.scale.heavyAttack}");
 
