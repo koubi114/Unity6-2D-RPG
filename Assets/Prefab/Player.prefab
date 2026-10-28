@@ -881,8 +881,8 @@ MonoBehaviour:
   riseSpeed: 25
   riseMaxDistance: 3
   moveSpeed: 8
-  jumpForce: 12
-  wallJumpForce: {x: 6, y: 12}
+  jumpForce: 15
+  wallJumpForce: {x: 6, y: 14}
   inAirMoveMultiplier: 0.8
   wallSlideSlowMultiplier: 0.4
   dashDuration: 0.25

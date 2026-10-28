@@ -27,8 +27,7 @@ public class Entity_Guard : MonoBehaviour
     [SerializeField] private float parryHitStop = .07f;
 
     [Header("Animation / VFX")]
-    [Tooltip("按下后先播放多少秒举剑动作再定格（0 = 立刻定格）")]
-    [SerializeField] private float blockPoseDelay = .12f;
+    [Tooltip("格挡时显示护盾光环")]
     [SerializeField] private bool showBlockShield = true;
 
     private Entity_Poise poise;
@@ -41,7 +40,6 @@ public class Entity_Guard : MonoBehaviour
     private bool perfectAvailable;
 
     public bool IsGuarding { get; private set; }
-    public float BlockPoseDelay => blockPoseDelay;
     public bool PerfectWindowOpen => IsGuarding && perfectAvailable &&
                                      Time.time - guardStartedAt <= parryWindow;
 
@@ -84,14 +82,15 @@ public class Entity_Guard : MonoBehaviour
         UpdateShield();
     }
 
-    /// <summary>直接读键盘状态：比运行时 InputAction 少一层设备注册时序问题。</summary>
+    /// <summary>直接读设备状态：鼠标右键（主）/ X / 左Ctrl（备用），按下当帧即生效。</summary>
     private static bool IsBlockHeld()
     {
-        Keyboard kb = Keyboard.current;
-        if (kb == null)
-            return false;
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.rightButton.isPressed)
+            return true;
 
-        return kb.xKey.isPressed || kb.leftCtrlKey.isPressed;
+        Keyboard kb = Keyboard.current;
+        return kb != null && (kb.xKey.isPressed || kb.leftCtrlKey.isPressed);
     }
 
     /// <summary>

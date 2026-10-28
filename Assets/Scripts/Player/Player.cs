@@ -105,10 +105,19 @@ public class Player : Entity
 
     public void TeleportPlayer(Vector3 position) => transform.position = position;
 
-    /// <summary>进入格挡姿态（仅地面生效）。</summary>
+    /// <summary>掉进虚空（下方没有地面超过 2s）时直接判死，防止卡在无底洞。</summary>
+    public void KillByFall()
+    {
+        if (health == null || health.isDead)
+            return;
+
+        health.ReduceHealth(health.GetCurrentHealth());
+    }
+
+    /// <summary>进入格挡姿态（地面/空中都立即生效，空中格挡不会悬停，重力照常）。</summary>
     public void EnterBlockState()
     {
-        if (blockState == null || groundDetected == false)
+        if (blockState == null)
             return;
 
         if (stateMachine.currentState == blockState || stateMachine.currentState == deadState)
