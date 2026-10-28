@@ -1241,7 +1241,7 @@ GameObject:
   - component: {fileID: 7718225581568556539}
   - component: {fileID: 2044190205709006500}
   m_Layer: 5
-  m_Name: UI_Stat - Armor Reduction
+  m_Name: "UI_Stat - \u62A4\u7532\u7A7F\u900F"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1311,7 +1311,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '护甲穿透'
+  m_text: "\u62A4\u7532\u7A7F\u900F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -1807,7 +1807,7 @@ GameObject:
   - component: {fileID: 6671491439590716030}
   - component: {fileID: 3549838060563053607}
   m_Layer: 5
-  m_Name: UI_Stat - Attack Speed
+  m_Name: "UI_Stat - \u653B\u51FB\u901F\u5EA6"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1877,7 +1877,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '攻击速度'
+  m_text: "\u653B\u51FB\u901F\u5EA6"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -3101,7 +3101,7 @@ GameObject:
   - component: {fileID: 8911279572992042495}
   - component: {fileID: 5502715771645102095}
   m_Layer: 5
-  m_Name: UI_Stat - Vitality
+  m_Name: "UI_Stat - \u4F53\u8D28"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3171,7 +3171,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '体质'
+  m_text: "\u4F53\u8D28"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -4572,7 +4572,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '左键：装备/使用 右键：买卖 左Ctrl+右键：整组买卖'
+  m_text: "\u5DE6\u952E\uFF1A\u88C5\u5907/\u4F7F\u7528 \u53F3\u952E\uFF1A\u4E70\u5356 \u5DE6Ctrl+\u53F3\u952E\uFF1A\u6574\u7EC4\u4E70\u5356"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -5095,7 +5095,7 @@ GameObject:
   - component: {fileID: 7363712520132483253}
   - component: {fileID: 535490928410171563}
   m_Layer: 5
-  m_Name: UI_Stat - Agility
+  m_Name: "UI_Stat - \u654F\u6377"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5165,7 +5165,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '敏捷'
+  m_text: "\u654F\u6377"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -7520,7 +7520,7 @@ GameObject:
   - component: {fileID: 3944270420002889373}
   - component: {fileID: 3543633652581276478}
   m_Layer: 5
-  m_Name: UI_Stat - Fire Damage
+  m_Name: "UI_Stat - \u706B\u7130\u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7590,7 +7590,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '火焰伤害'
+  m_text: "\u706B\u7130\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -9265,7 +9265,7 @@ GameObject:
   - component: {fileID: 8614494572591093371}
   - component: {fileID: 1048796083364194140}
   m_Layer: 5
-  m_Name: UI_Stat - Strength
+  m_Name: "UI_Stat - \u529B\u91CF"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9335,7 +9335,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '力量'
+  m_text: "\u529B\u91CF"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -13031,7 +13031,7 @@ GameObject:
   - component: {fileID: 6634615088965899947}
   - component: {fileID: 2402071350900849005}
   m_Layer: 5
-  m_Name: UI_Stat - Armor
+  m_Name: "UI_Stat - \u62A4\u7532"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13101,7 +13101,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '护甲'
+  m_text: "\u62A4\u7532"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -17370,7 +17370,7 @@ GameObject:
   - component: {fileID: 7379090794161416073}
   - component: {fileID: 8036606050868179667}
   m_Layer: 5
-  m_Name: UI_Stat - Lightning Damage
+  m_Name: "UI_Stat - \u96F7\u7535\u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17440,7 +17440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '雷电伤害'
+  m_text: "\u96F7\u7535\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -19456,7 +19456,7 @@ GameObject:
   - component: {fileID: 2573226754820040930}
   - component: {fileID: 7352419012219600794}
   m_Layer: 5
-  m_Name: UI_Stat - Elemental Damage
+  m_Name: "UI_Stat - \u5143\u7D20\u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19526,7 +19526,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '元素伤害'
+  m_text: "\u5143\u7D20\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -37886,7 +37886,7 @@ GameObject:
   - component: {fileID: 7892483975889134879}
   - component: {fileID: 8224898452725135097}
   m_Layer: 5
-  m_Name: UI_Stat - Evasion
+  m_Name: "UI_Stat - \u95EA\u907F"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37956,7 +37956,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '闪避'
+  m_text: "\u95EA\u907F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -40372,7 +40372,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '左键：装备/使用 左Ctrl+左键：丢弃物品'
+  m_text: "\u5DE6\u952E\uFF1A\u88C5\u5907/\u4F7F\u7528 \u5DE6Ctrl+\u5DE6\u952E\uFF1A\u4E22\u5F03\u7269\u54C1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -40457,7 +40457,7 @@ GameObject:
   - component: {fileID: 3930433952918954428}
   - component: {fileID: 2798974860777833671}
   m_Layer: 5
-  m_Name: UI_Stat - Lightning Resistance
+  m_Name: "UI_Stat - \u96F7\u7535\u6297\u6027"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40527,7 +40527,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '雷电抗性'
+  m_text: "\u96F7\u7535\u6297\u6027"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -47091,7 +47091,7 @@ GameObject:
   - component: {fileID: 115165402225719281}
   - component: {fileID: 1464441590951667362}
   m_Layer: 5
-  m_Name: UI_Stat - Ice Damage
+  m_Name: "UI_Stat - \u51B0\u971C\u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47161,7 +47161,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '冰霜伤害'
+  m_text: "\u51B0\u971C\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -53014,7 +53014,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '敏捷 力量 伤害 生命'
+  m_text: "\u654F\u6377 \u529B\u91CF \u4F24\u5BB3 \u751F\u547D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -53186,7 +53186,7 @@ GameObject:
   - component: {fileID: 7309829298580804041}
   - component: {fileID: 1297477408881238389}
   m_Layer: 5
-  m_Name: UI_Stat - Ice Resistance
+  m_Name: "UI_Stat - \u51B0\u971C\u6297\u6027"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53256,7 +53256,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '冰霜抗性'
+  m_text: "\u51B0\u971C\u6297\u6027"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -62057,7 +62057,7 @@ GameObject:
   - component: {fileID: 4858964256396778322}
   - component: {fileID: 1226667134806175280}
   m_Layer: 5
-  m_Name: UI_Stat - Fire Resistance
+  m_Name: "UI_Stat - \u706B\u7130\u6297\u6027"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62127,7 +62127,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '火焰抗性'
+  m_text: "\u706B\u7130\u6297\u6027"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -62815,7 +62815,7 @@ GameObject:
   - component: {fileID: 3346021496790871818}
   - component: {fileID: 324830968812231159}
   m_Layer: 5
-  m_Name: UI_Stat - Max Health
+  m_Name: "UI_Stat - \u6700\u5927\u751F\u547D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62885,7 +62885,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '最大生命'
+  m_text: "\u6700\u5927\u751F\u547D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -64023,7 +64023,7 @@ GameObject:
   - component: {fileID: 8999344917798256496}
   - component: {fileID: 3639048416901525125}
   m_Layer: 5
-  m_Name: UI_Stat - Critical Chance
+  m_Name: "UI_Stat - \u66B4\u51FB\u7387"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64093,7 +64093,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '暴击率'
+  m_text: "\u66B4\u51FB\u7387"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -69047,7 +69047,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '敏捷 力量 伤害 生命'
+  m_text: "\u654F\u6377 \u529B\u91CF \u4F24\u5BB3 \u751F\u547D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -91466,7 +91466,7 @@ GameObject:
   - component: {fileID: 5539197396764816824}
   - component: {fileID: 1248983972088316064}
   m_Layer: 5
-  m_Name: UI_Stat - Intelligence
+  m_Name: "UI_Stat - \u667A\u529B"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91536,7 +91536,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '智力'
+  m_text: "\u667A\u529B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -92698,7 +92698,7 @@ GameObject:
   - component: {fileID: 6346640667221561876}
   - component: {fileID: 1688726191692807635}
   m_Layer: 5
-  m_Name: UI_Stat - Damage
+  m_Name: "UI_Stat - \u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92768,7 +92768,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '伤害'
+  m_text: "\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -109042,7 +109042,7 @@ GameObject:
   - component: {fileID: 2111769262742112223}
   - component: {fileID: 1952908643929508756}
   m_Layer: 5
-  m_Name: UI_Stat - Critical Power
+  m_Name: "UI_Stat - \u66B4\u51FB\u4F24\u5BB3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -109112,7 +109112,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '暴击伤害'
+  m_text: "\u66B4\u51FB\u4F24\u5BB3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -110308,7 +110308,7 @@ GameObject:
   - component: {fileID: 1181629350654144284}
   - component: {fileID: 3631357230170011758}
   m_Layer: 5
-  m_Name: UI_Stat - Health Regeneration
+  m_Name: "UI_Stat - \u751F\u547D\u56DE\u590D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -110378,7 +110378,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '生命回复'
+  m_text: "\u751F\u547D\u56DE\u590D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
@@ -111098,7 +111098,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '1. 选择类别 2. 选择要制作的物品 3. 开始制作'
+  m_text: "1. \u9009\u62E9\u7C7B\u522B 2. \u9009\u62E9\u8981\u5236\u4F5C\u7684\u7269\u54C1 3. \u5F00\u59CB\u5236\u4F5C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6386db319290f5c4db310add3950fc28, type: 2}
   m_sharedMaterial: {fileID: 2794240780245566260, guid: 6386db319290f5c4db310add3950fc28, type: 2}
