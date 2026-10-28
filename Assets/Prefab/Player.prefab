@@ -448,6 +448,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -973,9 +974,10 @@ MonoBehaviour:
     shockDuration: 3
     shockDamageScale: 1
     shockCharge: 0.4
-    poiseDamage: 12
     category: 0
+    poiseDamage: 12
     unblockable: 0
+    heavyAttack: 0
   targetCheck: {fileID: 3330104731121551538}
   targetCheckRadius: 1
   whatIsTarget:
@@ -1046,7 +1048,7 @@ MonoBehaviour:
   defaultStatSetup: {fileID: 11400000, guid: 8b4cb8613fb020444954a235eec851dd, type: 2}
   resources:
     maxHealth:
-      baseValue: 100
+      baseValue: 150
       modifiers: []
     healthRegen:
       baseValue: 0
@@ -1121,6 +1123,8 @@ MonoBehaviour:
   dropData: {fileID: 0}
   maxRarityAmount: 1200
   maxItemsToDrop: 3
+  enableDebugDropKey: 1
+  debugDropKey: 107
   chanceToLooseItem: 90
 --- !u!114 &4422213722905681848
 MonoBehaviour:
@@ -1173,6 +1177,68 @@ MonoBehaviour:
   activeQuests: []
   completedQuests: []
   questDatabase: {fileID: 11400000, guid: 0da5a11d8e57fe943a39f0ed71d08b81, type: 2}
+--- !u!114 &8899001122334400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1b2c3d4e5f60718293a4b5c6d7e8f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isPlayer: 1
+  maxPoise: 80
+  poiseRegenDelay: 2
+  poiseRegenRate: 8
+  exhaustionDuration: 0
+  baseBreakMultiplier: 1.5
+  maxBreakMultiplier: 1.5
+  immunityAfterBreak: 4
+  settlementHealthCap: 0
+  playerBreakDamageMultiplier: 1.5
+  playerBreakStun: 1.2
+  playerBreakImmunity: 4
+--- !u!114 &8899001122334401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b2c3d4e5f60718293a4b5c6d7e8f93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parryWindow: 0.15
+  blockDamageMultiplier: 0.3
+  blockPoiseToAttacker: 8
+  blockSelfPoiseCost: 6
+  parryPoiseToAttacker: 30
+  parrySelfPoiseCost: 1
+  parryEnemyStagger: 0.4
+  parryMultiplierGain: 0.25
+  maxMultiplierBonus: 1
+  parryHitStop: 0.07
+  showBlockShield: 1
+--- !u!114 &8899001122334402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566861989324100011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b2c3d4e5f60718293a4b5c6d7e8f96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  searchRadius: 2.8
+  bonusMultiplier: 1.25
+  cooldown: 0.5
 --- !u!1 &8089002270287890189
 GameObject:
   m_ObjectHideFlags: 0
@@ -1209,6 +1275,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &267286123505813188
 SpriteRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1227,6 +1294,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1248,9 +1317,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1831899741
   m_SortingLayer: -1
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 286124887, guid: 0a3f5e23b367f13428bdf880a182b529, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1260,8 +1331,8 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!95 &7899483863200924828
 Animator:
   serializedVersion: 7
@@ -1385,63 +1456,3 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8899001122334400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7566861989324100011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1b2c3d4e5f60718293a4b5c6d7e8f92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isPlayer: 1
-  maxPoise: 80
-  poiseRegenDelay: 2
-  poiseRegenRate: 8
-  exhaustionDuration: 0
-  baseBreakMultiplier: 1.5
-  maxBreakMultiplier: 1.5
-  immunityAfterBreak: 4
-  settlementHealthCap: 0
-  playerBreakDamageMultiplier: 1.5
-  playerBreakStun: 1.2
-  playerBreakImmunity: 4
---- !u!114 &8899001122334401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7566861989324100011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1b2c3d4e5f60718293a4b5c6d7e8f93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parryWindow: 0.15
-  blockDamageMultiplier: 0.3
-  blockPoiseToAttacker: 8
-  blockSelfPoiseCost: 6
-  parryPoiseToAttacker: 30
-  parrySelfPoiseCost: 1
-  parryEnemyStagger: 0.4
-  parryMultiplierGain: 0.25
-  parryHitStop: 0.07
---- !u!114 &8899001122334402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7566861989324100011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2b2c3d4e5f60718293a4b5c6d7e8f96, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  searchRadius: 2.8
-  bonusMultiplier: 1.25
-  cooldown: 0.5

@@ -15,7 +15,7 @@ using UnityEngine;
 /// </summary>
 public class Enemy_EliteCombat : MonoBehaviour
 {
-    public enum Pattern { Single, Double, Triple, ChargedHeavy }
+    public enum Pattern { Single, Double, Triple, ChargedHeavy, SlamCombo }
 
     [Header("Damage scales")]
     [SerializeField] private DamageScaleData normalSwing = new DamageScaleData { phyiscal = 1f, elemental = 0f, poiseDamage = 15f };
@@ -24,6 +24,18 @@ public class Enemy_EliteCombat : MonoBehaviour
     {
         phyiscal = 2.2f, elemental = 0f, poiseDamage = 30f, heavyAttack = true
     };
+
+    [Header("Boss slam（三连后的蓄力震地）")]
+    [SerializeField] private bool isBoss;
+    [SerializeField] private DamageScaleData slamSwing = new DamageScaleData
+    {
+        phyiscal = 1.4f, elemental = 0f, poiseDamage = 40f, heavyAttack = true
+    };
+    [Tooltip("震地判定：以脚底为中心的扁盒子，跳起来可以躲")]
+    [SerializeField] private float slamRadius = 4.5f;
+    [SerializeField] private float slamHeight = 1.4f;
+    [SerializeField] private float slamWindup = .75f;
+    [Range(0f, 1f)][SerializeField] private float slamWeight = .3f;
 
     [Header("Clip timing")]
     [Tooltip("攻击动画里命中帧的时间（skeletonAttack = 0.583s）")]
@@ -59,6 +71,7 @@ public class Enemy_EliteCombat : MonoBehaviour
     private Entity_Combat combat;
     private Entity_Health health;
     private Entity_Poise poise;
+    private Entity_Stats stats;
     private Animator anim;
 
     private static readonly int AttackStateHash = Animator.StringToHash("Base Layer.skeletonAttack");
@@ -90,6 +103,7 @@ public class Enemy_EliteCombat : MonoBehaviour
         combat = GetComponent<Entity_Combat>();
         health = GetComponent<Entity_Health>();
         poise = GetComponent<Entity_Poise>();
+        stats = GetComponent<Entity_Stats>();
         anim = GetComponentInChildren<Animator>();
     }
 
@@ -137,6 +151,7 @@ public class Enemy_EliteCombat : MonoBehaviour
         public float speed;
         public float windup;
         public float recovery;
+        public bool slam;
     }
 
     public void BeginPattern()
@@ -191,7 +206,7 @@ public class Enemy_EliteCombat : MonoBehaviour
             yield return new WaitForSeconds(patternRecovery);
 
         float cooldown = Random.Range(cooldownMin, cooldownMax);
-        if (pattern == Pattern.ChargedHeavy)
+        if (pattern == Pattern.ChargedHeavy || pattern == Pattern.SlamCombo)
             cooldown *= heavyCooldownMultiplier;
 
         nextAttackTime = Time.time + cooldown;
@@ -227,8 +242,104 @@ public class Enemy_EliteCombat : MonoBehaviour
 
         Log($"swing {index + 1} hit heavy={swing.scale.heavyAttack}");
 
+        if (swing.slam)
+            PerformSlam();
+
         if (swing.recovery > 0f)
             yield return new WaitForSeconds(swing.recovery);
+    }
+
+    // ------------------------------------------------------------------ boss slam
+
+    /// <summary>震地：脚底一个扁盒子判定，跳起来能躲；命中带 heavy 标记（完美格挡会响「铛」）。</summary>
+    private void PerformSlam()
+    {
+        Vector2 center = (Vector2)transform.position + Vector2.up * .4f;
+        var hits = Physics2D.OverlapBoxAll(center, new Vector2(slamRadius * 2f, slamHeight), 0f,
+            LayerMask.GetMask("Player"));
+
+        bool hitPlayer = false;
+
+        foreach (var hit in hits)
+        {
+            var targetHealth = hit.GetComponent<Entity_Health>();
+            if (targetHealth == null)
+                continue;
+
+            var data = stats.GetAttackData(slamSwing);
+            hitPlayer = targetHealth.TakeDamage(DamageInfo.From(data, transform)) || hitPlayer;
+            break;
+        }
+
+        CameraShaker.Shake(.45f, .25f);
+        HitStop.Trigger(.09f, .05f);
+
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayGlobalSFX("settlement_impact");
+
+        StartCoroutine(ShockwaveCo(center));
+        Log($"SLAM targets={hits.Length} hit={hitPlayer}");
+    }
+
+    private static Sprite ringSprite;
+
+    private static Sprite RingSprite
+    {
+        get
+        {
+            if (ringSprite != null)
+                return ringSprite;
+
+            const int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x - (size - 1) * .5f) / ((size - 1) * .5f);
+                    float dy = (y - (size - 1) * .5f) / ((size - 1) * .5f);
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float ring = Mathf.Clamp01(1f - Mathf.Abs(d - .78f) / .16f);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, ring * ring));
+                }
+            }
+
+            tex.Apply();
+            ringSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(.5f, .5f), size);
+            return ringSprite;
+        }
+    }
+
+    private IEnumerator ShockwaveCo(Vector2 center)
+    {
+        var go = new GameObject("~BossShockwave");
+        go.transform.position = center;
+
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = RingSprite;
+        sr.color = new Color(1f, .72f, .32f, .95f);
+        sr.sortingOrder = 20;
+
+        float t = 0f;
+        const float duration = .38f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / duration);
+
+            go.transform.localScale = Vector3.one * Mathf.Lerp(1.5f, slamRadius * 2.2f, k);
+
+            Color c = sr.color;
+            c.a = .95f * (1f - k);
+            sr.color = c;
+
+            yield return null;
+        }
+
+        Destroy(go);
     }
 
     private Swing[] BuildSwings(Pattern pattern)
@@ -253,6 +364,19 @@ public class Enemy_EliteCombat : MonoBehaviour
             case Pattern.ChargedHeavy:
                 return new[] { MakeSwing(heavySwing, 1f, heavyWindup, heavyRecovery) };
 
+            case Pattern.SlamCombo:
+                // 三连压起身 → 长蓄力震地
+                return new[]
+                {
+                    MakeSwing(normalSwing, strikeSpeed * 1.15f, 0f, swingRecovery * .7f),
+                    MakeSwing(normalSwing, strikeSpeed * 1.15f, 0f, swingRecovery * .7f),
+                    MakeSwing(comboFinisher, strikeSpeed * 1.15f, 0f, comboGap),
+                    new Swing
+                    {
+                        scale = slamSwing, speed = 1f, windup = slamWindup, recovery = heavyRecovery, slam = true
+                    }
+                };
+
             default:
                 return new[] { MakeSwing(normalSwing, strikeSpeed, 0f, swingRecovery) };
         }
@@ -263,9 +387,11 @@ public class Enemy_EliteCombat : MonoBehaviour
 
     private Pattern ChoosePattern()
     {
-        // 蓄力重击不连发
+        // 蓄力重击 / 震地不连发
         float heavy = lastPattern == Pattern.ChargedHeavy ? 0f : heavyWeight;
-        float total = singleWeight + doubleWeight + tripleWeight + heavy;
+        float slam = isBoss && lastPattern != Pattern.SlamCombo ? slamWeight : 0f;
+
+        float total = singleWeight + doubleWeight + tripleWeight + heavy + slam;
 
         if (total <= 0f)
             return Pattern.Single;
@@ -275,8 +401,9 @@ public class Enemy_EliteCombat : MonoBehaviour
         if ((roll -= singleWeight) < 0f) return Pattern.Single;
         if ((roll -= doubleWeight) < 0f) return Pattern.Double;
         if ((roll -= tripleWeight) < 0f) return Pattern.Triple;
+        if ((roll -= heavy) < 0f) return Pattern.ChargedHeavy;
 
-        return Pattern.ChargedHeavy;
+        return Pattern.SlamCombo;
     }
 
     private bool PlayerOutOfRange()

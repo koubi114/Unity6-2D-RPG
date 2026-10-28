@@ -2070,7 +2070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4284223986879445403, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
       propertyPath: offense.damage.baseValue
-      value: 48
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 4284223986879445403, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
       propertyPath: resources.maxHealth.baseValue
@@ -2227,6 +2227,25 @@ MonoBehaviour:
     poiseDamage: 30
     unblockable: 0
     heavyAttack: 1
+  isBoss: 0
+  slamSwing:
+    phyiscal: 1.4
+    elemental: 0
+    chillDuration: 3
+    chillSlowMulitplier: 0.2
+    burnDuratin: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockCharge: 0.4
+    category: 0
+    poiseDamage: 40
+    unblockable: 0
+    heavyAttack: 1
+  slamRadius: 4.5
+  slamHeight: 1.4
+  slamWindup: 0.75
+  slamWeight: 0
   hitTime: 0.5833
   strikeSpeed: 1.35
   swingRecovery: 0.35
@@ -74486,7 +74505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4284223986879445403, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
       propertyPath: offense.damage.baseValue
-      value: 54
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4284223986879445403, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
       propertyPath: resources.maxHealth.baseValue
@@ -74643,6 +74662,25 @@ MonoBehaviour:
     poiseDamage: 30
     unblockable: 0
     heavyAttack: 1
+  isBoss: 1
+  slamSwing:
+    phyiscal: 1.4
+    elemental: 0
+    chillDuration: 3
+    chillSlowMulitplier: 0.2
+    burnDuratin: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockCharge: 0.4
+    category: 0
+    poiseDamage: 40
+    unblockable: 0
+    heavyAttack: 1
+  slamRadius: 4.5
+  slamHeight: 1.4
+  slamWindup: 0.75
+  slamWeight: 0.32
   hitTime: 0.5833
   strikeSpeed: 1.35
   swingRecovery: 0.35
