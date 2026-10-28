@@ -866,7 +866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -611442429, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6471,7 +6471,8 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: c1f13e054dd6e8e48a6a91184904b97f, type: 2}
   skillName: "\u751F\u547D\u951A\u70B9"
   skillIcon: {fileID: 3037094468440269612}
-  skillCost: 0
+  skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &5890924183548602448
 MonoBehaviour:
@@ -9012,6 +9013,7 @@ MonoBehaviour:
   skillName: "\u955C\u4E4B\u788E\u7247"
   skillIcon: {fileID: 6326223836259415565}
   skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &4853254221947897112
 MonoBehaviour:
@@ -11963,6 +11965,7 @@ MonoBehaviour:
   skillName: "\u65F6\u4E4B\u788E\u7247"
   skillIcon: {fileID: 3259778235937205185}
   skillCost: 1
+  requiredLevel: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &2940276124478054788
 MonoBehaviour:
@@ -20268,6 +20271,7 @@ MonoBehaviour:
   skillName: "\u65E2\u89C6\u611F"
   skillIcon: {fileID: 5160600334707179467}
   skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &1001062496919571239
 MonoBehaviour:
@@ -23715,6 +23719,7 @@ MonoBehaviour:
   skillName: "\u9057\u843D\u65F6\u4E4B\u788E\u7247"
   skillIcon: {fileID: 7610047552731447015}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &859021760871567531
 MonoBehaviour:
@@ -24912,7 +24917,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1830470593, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -25401,7 +25406,8 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: b5a11bd0ae7fa6e418aef3f5947d34af, type: 2}
   skillName: "\u6CBB\u6108\u4E4B\u7075"
   skillIcon: {fileID: 1216894515237627236}
-  skillCost: 0
+  skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &8275995807479947456
 MonoBehaviour:
@@ -26093,6 +26099,7 @@ MonoBehaviour:
   skillName: "\u72C2\u8E81\u788E\u7247"
   skillIcon: {fileID: 3295401883903101108}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &6581246657397654984
 MonoBehaviour:
@@ -28642,7 +28649,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -2048434906, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -32920,6 +32927,7 @@ MonoBehaviour:
   skillName: "\u75BE\u901F\u51B2\u523A"
   skillIcon: {fileID: 7191078300221089683}
   skillCost: 0
+  requiredLevel: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &1314526438202291712
 MonoBehaviour:
@@ -40190,6 +40198,7 @@ MonoBehaviour:
   skillName: "\u65E0\u65F6\u4E4B\u51FB"
   skillIcon: {fileID: 4276104052180397388}
   skillCost: 0
+  requiredLevel: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &3391816543797903083
 MonoBehaviour:
@@ -40276,7 +40285,8 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: bfe677558fc2db64391ba670420e3731, type: 2}
   skillName: "\u63A5\u62DB\uFF01"
   skillIcon: {fileID: 6451944525334570802}
-  skillCost: 0
+  skillCost: 1
+  requiredLevel: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &3487946415709743875
 MonoBehaviour:
@@ -43894,6 +43904,7 @@ MonoBehaviour:
   skillName: "\u65F6\u95F4\u626D\u66F2"
   skillIcon: {fileID: 5918709739563310320}
   skillCost: 4
+  requiredLevel: 7
   lockedColorHex: '#9F9797'
 --- !u!114 &78402251958996561
 MonoBehaviour:
@@ -47425,7 +47436,8 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: 0cbe713c3a4c9d94c9752367f0a708fd, type: 2}
   skillName: "\u952F\u5203"
   skillIcon: {fileID: 6711974753244308816}
-  skillCost: 0
+  skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &4929679271055216234
 MonoBehaviour:
@@ -53148,6 +53160,7 @@ MonoBehaviour:
   skillName: "\u62FE\u83B7\u788E\u7247"
   skillIcon: {fileID: 2258270256258136825}
   skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &1110919624035459266
 MonoBehaviour:
@@ -54247,6 +54260,7 @@ MonoBehaviour:
   skillName: "\u7075\u5149\u4E00\u95EA"
   skillIcon: {fileID: 5259926049580931931}
   skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &3360847155782344867
 MonoBehaviour:
@@ -57902,6 +57916,7 @@ MonoBehaviour:
   skillName: "\u5E7B\u5F71\u5F52\u4F4D"
   skillIcon: {fileID: 1818018920780218828}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &3062174271395838649
 MonoBehaviour:
@@ -57990,7 +58005,8 @@ MonoBehaviour:
   skillData: {fileID: 11400000, guid: 43f8576422419f24783ae07a828cd0c2, type: 2}
   skillName: "\u5F39\u5E55\u4E4B\u5251"
   skillIcon: {fileID: 5848241437241456216}
-  skillCost: 0
+  skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &3626825075923008532
 MonoBehaviour:
@@ -63729,6 +63745,7 @@ MonoBehaviour:
   skillName: "\u6B8B\u5F71\u8FDE\u51FB"
   skillIcon: {fileID: 8970045871812414384}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &7548731374090853439
 MonoBehaviour:
@@ -64801,6 +64818,7 @@ MonoBehaviour:
   skillName: "\u65F6\u95F4\u6B8B\u5F71"
   skillIcon: {fileID: 8232472731867623496}
   skillCost: 1
+  requiredLevel: 1
   lockedColorHex: '#9F9797'
 --- !u!114 &8881745476126545273
 MonoBehaviour:
@@ -65521,6 +65539,7 @@ MonoBehaviour:
   skillName: "\u65E0\u9650\u53EF\u80FD"
   skillIcon: {fileID: 6174146945505910433}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &3110927200544013342
 MonoBehaviour:
@@ -81408,6 +81427,7 @@ MonoBehaviour:
   skillName: "\u51C0\u5316\u4E4B\u7075"
   skillIcon: {fileID: 7281664931955031336}
   skillCost: 3
+  requiredLevel: 5
   lockedColorHex: '#9F9797'
 --- !u!114 &4035757319326731911
 MonoBehaviour:
@@ -87945,7 +87965,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1493271087, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -91216,6 +91236,7 @@ MonoBehaviour:
   skillName: "\u5F02\u5203"
   skillIcon: {fileID: 2439810117751482220}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &9205128700403658809
 MonoBehaviour:
@@ -91672,6 +91693,7 @@ MonoBehaviour:
   skillName: "\u6B8B\u5F71\u6B65"
   skillIcon: {fileID: 3592260563026784248}
   skillCost: 2
+  requiredLevel: 3
   lockedColorHex: '#9F9797'
 --- !u!114 &8867242194789749566
 MonoBehaviour:
@@ -103865,7 +103887,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -982730425, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -106774,6 +106796,7 @@ MonoBehaviour:
   skillName: "\u65F6\u4E4B\u788E\u7247\u96E8"
   skillIcon: {fileID: 2545351480735908581}
   skillCost: 4
+  requiredLevel: 7
   lockedColorHex: '#9F9797'
 --- !u!114 &6786755996553031717
 MonoBehaviour:
@@ -107316,6 +107339,7 @@ MonoBehaviour:
   skillName: "\u5F80\u6614\u56DE\u54CD"
   skillIcon: {fileID: 2545159270172433345}
   skillCost: 4
+  requiredLevel: 7
   lockedColorHex: '#9F9797'
 --- !u!114 &1149767834046818285
 MonoBehaviour:

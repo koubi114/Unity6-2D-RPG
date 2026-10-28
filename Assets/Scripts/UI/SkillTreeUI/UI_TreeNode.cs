@@ -20,6 +20,8 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] private string skillName;
     [SerializeField] private Image skillIcon;
     [SerializeField] private int skillCost;
+    [Tooltip("解锁需要的玩家等级")]
+    [SerializeField] private int requiredLevel = 1;
     [SerializeField] private string lockedColorHex = "#9F9797";
     private Color lastColor;
 
@@ -93,6 +95,9 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (isLocked || isUnlocked)
             return false;
 
+        if (PlayerLevelEnough() == false)
+            return false;
+
         if (skillTree.EnoughSkillPoints(skillData.cost) == false)
             return false;
 
@@ -109,6 +114,13 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
 
         return true;
+    }
+
+    public int RequiredLevel => requiredLevel;
+    public bool PlayerLevelEnough()
+    {
+        var exp = Player.instance != null ? Player.instance.GetComponent<Player_Experience>() : null;
+        return exp == null || exp.Level >= requiredLevel;
     }
 
     private void LockConflictNodes()
@@ -143,6 +155,9 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             Unlock();
         else if (isLocked)
             ui.skillToolTip.LockedSkillEffect();
+        else if (PlayerLevelEnough() == false && Player.instance != null)
+            CombatHUD.PopText(Player.instance.transform.position + Vector3.up * 1.6f,
+                $"需要 Lv {requiredLevel}", PopStyle.Block);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

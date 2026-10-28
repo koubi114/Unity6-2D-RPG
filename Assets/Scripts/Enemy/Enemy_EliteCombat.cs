@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -66,6 +67,13 @@ public class Enemy_EliteCombat : MonoBehaviour
     [SerializeField] private float enrageCooldownMultiplier = .55f;
     [SerializeField] private float enrageAnimSpeed = 1.2f;
     [SerializeField] private float enrageMoveMultiplier = 1.3f;
+
+    [Header("Boss phase 2（狂暴时召唤 + 双震地）")]
+    [SerializeField] private GameObject minionPrefab;
+    [SerializeField] private int minionCount = 2;
+    [SerializeField] private float minionSpawnOffset = 2.6f;
+    [Tooltip("狂暴后震地蓄力时间倍率")]
+    [Range(.2f, 1f)][SerializeField] private float enrageSlamWindupMultiplier = .7f;
 
     [Header("Behaviour")]
     [Tooltip("玩家跑出这个距离就收手，不追")]
@@ -192,7 +200,34 @@ public class Enemy_EliteCombat : MonoBehaviour
             AudioManager.instance.PlayGlobalSFX("poise_break");
 
         StartCoroutine(ShockwaveCo(transform.position));
-        Log($"ENRAGE at {health.GetHealthPercent():P0} hp, cooldown x{enrageCooldownMultiplier}");
+
+        SpawnMinions();
+        Log($"ENRAGE at {health.GetHealthPercent():P0} hp, cooldown x{enrageCooldownMultiplier} (phase 2)");
+    }
+
+    private void SpawnMinions()
+    {
+        if (minionPrefab == null || minionCount <= 0)
+            return;
+
+        int spawned = 0;
+
+        for (int i = 0; i < minionCount; i++)
+        {
+            float dir = i % 2 == 0 ? -1f : 1f;
+            float offset = minionSpawnOffset * (1 + i / 2);
+
+            Vector3 pos = transform.position + new Vector3(dir * offset, .2f, 0f);
+            var minion = Instantiate(minionPrefab, pos, Quaternion.identity);
+
+            if (minion != null)
+            {
+                minion.name = "Boss Minion";
+                spawned++;
+            }
+        }
+
+        Log($"PHASE2 minions={spawned}");
     }
 
     // ------------------------------------------------------------------ pattern
@@ -417,17 +452,31 @@ public class Enemy_EliteCombat : MonoBehaviour
                 return new[] { MakeSwing(heavySwing, 1f, heavyWindup, heavyRecovery) };
 
             case Pattern.SlamCombo:
-                // 三连压起身 → 长蓄力震地
-                return new[]
+            {
+                // 三连压起身 → 长蓄力震地；狂暴后再补一记震地
+                var slamWindupNow = enraged ? slamWindup * enrageSlamWindupMultiplier : slamWindup;
+
+                var combo = new List<Swing>
                 {
                     MakeSwing(normalSwing, strikeSpeed * 1.15f, 0f, swingRecovery * .7f),
                     MakeSwing(normalSwing, strikeSpeed * 1.15f, 0f, swingRecovery * .7f),
                     MakeSwing(comboFinisher, strikeSpeed * 1.15f, 0f, comboGap),
                     new Swing
                     {
-                        scale = slamSwing, speed = 1f, windup = slamWindup, recovery = heavyRecovery, slam = true
+                        scale = slamSwing, speed = 1f, windup = slamWindupNow, recovery = heavyRecovery, slam = true
                     }
                 };
+
+                if (enraged)
+                {
+                    combo.Add(new Swing
+                    {
+                        scale = slamSwing, speed = 1f, windup = slamWindupNow * .6f, recovery = heavyRecovery, slam = true
+                    });
+                }
+
+                return combo.ToArray();
+            }
 
             default:
                 return new[] { MakeSwing(normalSwing, strikeSpeed, 0f, swingRecovery) };

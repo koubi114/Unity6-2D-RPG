@@ -2266,6 +2266,10 @@ MonoBehaviour:
   enrageCooldownMultiplier: 0.55
   enrageAnimSpeed: 1.2
   enrageMoveMultiplier: 1.3
+  minionPrefab: {fileID: 0}
+  minionCount: 2
+  minionSpawnOffset: 2.6
+  enrageSlamWindupMultiplier: 0.7
   giveUpDistance: 5
   behindAwarenessDistance: 4.5
   debugLogs: 1
@@ -74705,6 +74709,10 @@ MonoBehaviour:
   enrageCooldownMultiplier: 0.55
   enrageAnimSpeed: 1.2
   enrageMoveMultiplier: 1.3
+  minionPrefab: {fileID: 6409625887082432548, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
+  minionCount: 2
+  minionSpawnOffset: 2.6
+  enrageSlamWindupMultiplier: 0.7
   giveUpDistance: 5
   behindAwarenessDistance: 4.5
   debugLogs: 1

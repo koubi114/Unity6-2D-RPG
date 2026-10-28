@@ -1255,10 +1255,11 @@ MonoBehaviour:
   level: 1
   currentXp: 0
   xpToNext: 20
-  xpGrowth: 1.25
+  xpGrowth: 1.12
   healthPerLevel: 10
   damagePerLevel: 1
   poisePerLevel: 2
+  skillPointsPerLevel: 1
 --- !u!1 &8089002270287890189
 GameObject:
   m_ObjectHideFlags: 0

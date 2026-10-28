@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -64,6 +65,7 @@ public class Player_Experience : MonoBehaviour, ISaveable
 
         ApplyGains(1, heal: true);
         GrantSkillPoints(skillPointsPerLevel);
+        PlayLevelUpFx();
 
         CombatHUD.PopText(transform.position + Vector3.up * 1.7f,
             $"LEVEL UP  Lv {level}" + (skillPointsPerLevel > 0 ? $"  +{skillPointsPerLevel} SP" : ""), PopStyle.Break);
@@ -75,8 +77,7 @@ public class Player_Experience : MonoBehaviour, ISaveable
     }
 
     /// <summary>技能点是 UI_SkillTree 的序列化字段（已经有加减与存档），这里只是把升级接上去。</summary>
-    private void GrantSkillPoints(int points)
-    {
+    private void GrantSkillPoints(int points)    {
         if (points <= 0)
             return;
 
@@ -106,9 +107,86 @@ public class Player_Experience : MonoBehaviour, ISaveable
             health.IncreaseHealth(healthPerLevel * levels);
     }
 
-    private void Rebuild()
+    // ------------------------------------------------------------------ level up FX
+
+    private void PlayLevelUpFx()
     {
-        if (stats != null)
+        CombatHUD.FlashScreen(new Color(1f, .85f, .45f, .32f), .4f);
+        CameraShaker.Shake(.3f, .25f);
+        HitStop.Trigger(.08f, .05f);
+        StartCoroutine(RingsCo());
+    }
+
+    private IEnumerator RingsCo()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            StartCoroutine(RingCo(1.1f + i * .5f, 2.6f + i * 1.2f, .34f + i * .07f));
+            yield return new WaitForSeconds(.07f);
+        }
+    }
+
+    private IEnumerator RingCo(float fromScale, float toScale, float duration)
+    {
+        var go = new GameObject("~LevelRing");
+        go.transform.position = transform.position + Vector3.up * .9f;
+
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = RingSprite;
+        sr.color = new Color(1f, .86f, .42f, .95f);
+        sr.sortingOrder = 30;
+
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / duration);
+
+            go.transform.localScale = Vector3.one * Mathf.Lerp(fromScale, toScale, k);
+
+            Color c = sr.color;
+            c.a = .95f * (1f - k);
+            sr.color = c;
+
+            yield return null;
+        }
+
+        Destroy(go);
+    }
+
+    private static Sprite ringSprite;
+
+    private static Sprite RingSprite
+    {
+        get
+        {
+            if (ringSprite != null)
+                return ringSprite;
+
+            const int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x - (size - 1) * .5f) / ((size - 1) * .5f);
+                    float dy = (y - (size - 1) * .5f) / ((size - 1) * .5f);
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float ring = Mathf.Clamp01(1f - Mathf.Abs(d - .8f) / .14f);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, ring * ring));
+                }
+            }
+
+            tex.Apply();
+            ringSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(.5f, .5f), size);
+            return ringSprite;
+        }
+    }
+
+    private void Rebuild()
+    {        if (stats != null)
         {
             stats.resources.maxHealth.RemoveModifier(ModifierSource);
             stats.offense.damage.RemoveModifier(ModifierSource);

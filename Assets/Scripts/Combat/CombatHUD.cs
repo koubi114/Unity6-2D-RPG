@@ -103,6 +103,43 @@ public class CombatHUD : MonoBehaviour
         instance.SpawnPop(worldPos, content, style);
     }
 
+    /// <summary>全屏闪光（升级 / 强力事件用），自动淡出。</summary>
+    public static void FlashScreen(Color color, float duration = .3f)
+    {
+        EnsureInstance();
+        instance.StartCoroutine(instance.FlashScreenCo(color, duration));
+    }
+
+    private Image screenFlash;
+
+    private System.Collections.IEnumerator FlashScreenCo(Color color, float duration)
+    {
+        if (screenFlash == null)
+        {
+            var rt = NewRect("ScreenFlash", root);
+            screenFlash = rt.gameObject.AddComponent<Image>();
+            screenFlash.raycastTarget = false;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+        }
+
+        screenFlash.gameObject.SetActive(true);
+
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;
+            Color c = color;
+            c.a = color.a * (1f - t / duration);
+            screenFlash.color = c;
+            yield return null;
+        }
+
+        screenFlash.gameObject.SetActive(false);
+    }
+
     private void Build()
     {
         canvas = gameObject.AddComponent<Canvas>();
