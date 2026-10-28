@@ -136,6 +136,24 @@ public class Player_QuestManager : MonoBehaviour, ISaveable
     public void LoadData(GameData data)
     {
         activeQuests.Clear();
+        completedQuests.Clear();
+
+        // 已完成任务也要恢复：任务门 / 后续剧情靠它判断（以前只恢复 activeQuests）
+        foreach (var entry in data.completedQuests)
+        {
+            if (entry.Value == false)
+                continue;
+
+            QuestDataSO completedSO = questDatabase.GetQuestById(entry.Key);
+
+            if (completedSO == null)
+            {
+                Debug.Log(entry.Key + " (completed) was not found in the database!");
+                continue;
+            }
+
+            completedQuests.Add(new QuestData(completedSO));
+        }
 
         foreach (var entry in data.activeQuests)
         {
@@ -163,12 +181,19 @@ public class Player_QuestManager : MonoBehaviour, ISaveable
 
         foreach (var quest in activeQuests)
         {
-            data.activeQuests.Add(quest.questDataSO.questSaveId, quest.currentAmount);
+            if (quest?.questDataSO == null)
+                continue;
+
+            data.activeQuests[quest.questDataSO.questSaveId] = quest.currentAmount;
         }
 
+        // 用索引器而不是 Add：同一帧里 SaveGame 被调用两次（例：换场景 + 退出）时 Add 会抛重复键
         foreach (var quest in completedQuests)
         {
-            data.completedQuests.Add(quest.questDataSO.questSaveId, true);
+            if (quest?.questDataSO == null)
+                continue;
+
+            data.completedQuests[quest.questDataSO.questSaveId] = true;
         }
     }
 }
