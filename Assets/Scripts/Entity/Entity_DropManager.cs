@@ -11,9 +11,14 @@ public class Entity_DropManager : MonoBehaviour
     [SerializeField] private int maxRarityAmount = 1200;
     [SerializeField] private int maxItemsToDrop = 3;
 
+    [Header("Debug (course helper)")]
+    [Tooltip("调试用：按下按键立刻掉落物品。默认改到 K，避免和格挡键 X 冲突")]
+    [SerializeField] private bool enableDebugDropKey = true;
+    [SerializeField] private KeyCode debugDropKey = KeyCode.K;
+
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X))
+        if (enableDebugDropKey && Input.GetKeyDown(debugDropKey))
             DropItems();
     }
 
