@@ -12,11 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Time shard
   m_EditorClassIdentifier: 
-  displayName: Time shard
-  description: 'Create a time shard filled with elemental magic.
-
-    The shard explodes
-    when touched by an enemy or when time goes up.'
+  displayName: '时之碎片'
+  description: '制造一枚蕴含元素魔法的时之碎片。 敌人触碰或时间到期时爆炸。'
   icon: {fileID: 1779770775, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 1
   unlockedByDefault: 0

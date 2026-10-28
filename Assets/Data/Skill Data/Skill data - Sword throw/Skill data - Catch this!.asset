@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Catch this!
   m_EditorClassIdentifier: 
-  displayName: Catch this!
-  description: Throw your sword to damage enemies. Sword will apply status effects.
+  displayName: '接招！'
+  description: '掷出长剑造成伤害，剑会附加元素状态。 同一时间只能存在一把。'
     You can have only one active sword at a tme.
   icon: {fileID: -2048434906, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 1

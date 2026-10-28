@@ -12,11 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Echo step
   m_EditorClassIdentifier: 
-  displayName: Echo step
-  description: 'Create a time echo before you dash.
-
-    (Inherits all upgrades of
-    Time ech Ability)'
+  displayName: '残影步'
+  description: '冲刺前留下一个时间残影。 （继承「时间残影」的全部升级）'
   icon: {fileID: 2145447606, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2
   unlockedByDefault: 0

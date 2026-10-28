@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Timeless attack
   m_EditorClassIdentifier: 
-  displayName: Timeless attack
-  description: The Time echo can perform 1 attack.
+  displayName: '无时之击'
+  description: '时间残影可以攻击 1 次。'
   icon: {fileID: 452752024, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 0
   unlockedByDefault: 0

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - The xenablade
   m_EditorClassIdentifier: 
-  displayName: The xenablade
-  description: The sword will bounce beetwen N targets, dealing damage on each bounce.
+  displayName: '异刃'
+  description: '长剑在 N 个目标之间弹射，每次弹射造成伤害。'
   icon: {fileID: -600305260, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2
   unlockedByDefault: 0

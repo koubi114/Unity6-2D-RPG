@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Vital Anchor
   m_EditorClassIdentifier: 
-  displayName: Vital Anchor
-  description: When you swap places with the Time Shard, your health reverts to the
+  displayName: '生命锚点'
+  description: '与碎片交换位置时，生命值回到制造碎片时的数值。'
     amount you had when the Time Shard was created
   icon: {fileID: -982730425, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 3

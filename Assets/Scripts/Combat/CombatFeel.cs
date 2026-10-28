@@ -55,7 +55,7 @@ public static class CombatFeel
         HitStop.Trigger(.08f, .05f);
         CameraShaker.Shake(.14f, .1f);
         PlaySfx(SfxBreak);
-        CombatHUD.PopText(pos, "BREAK  \u00d7" + multiplier.ToString("0.00"), PopStyle.Break);
+        CombatHUD.PopText(pos, "破韧  \u00d7" + multiplier.ToString("0.00"), PopStyle.Break);
     }
 
     public static void PlayerPoiseBreak(Entity_Poise poise, float damage)
@@ -65,7 +65,7 @@ public static class CombatFeel
         HitStop.Trigger(.09f, .05f);
         CameraShaker.Shake(.32f, .2f);
         PlaySfx(SfxBreak);
-        CombatHUD.PopText(pos, "POISE BREAK  -" + Mathf.RoundToInt(damage), PopStyle.PlayerBreak);
+        CombatHUD.PopText(pos, "你被破韧  -" + Mathf.RoundToInt(damage), PopStyle.PlayerBreak);
     }
 
     public static void Settlement(Entity_Poise poise, float damage, float multiplier, bool capped, bool finisher)
@@ -76,10 +76,10 @@ public static class CombatFeel
         CameraShaker.Shake(finisher ? .38f : .26f, .16f);
         PlaySfx(SfxSettle);
 
-        string label = finisher ? "EXECUTE" : "SETTLE";
+        string label = finisher ? "处决" : "结算";
         string text = label + "  " + Mathf.RoundToInt(damage);
         if (capped)
-            text += "  (CAP)";
+            text += "  (上限)";
 
         CombatHUD.PopText(pos, text, PopStyle.Settlement);
     }
@@ -88,14 +88,14 @@ public static class CombatFeel
     {
         CameraShaker.Shake(.1f, .06f);
         PlaySfx(SfxBlock);
-        CombatHUD.PopText(position + Vector3.up * .9f, "BLOCK", PopStyle.Block);
+        CombatHUD.PopText(position + Vector3.up * .9f, "格挡", PopStyle.Block);
     }
 
     public static void PerfectBlock(Vector3 position)
     {
         CameraShaker.Shake(.16f, .1f);
         PlaySfx(SfxParry);
-        CombatHUD.PopText(position + Vector3.up * 1f, "PERFECT", PopStyle.Perfect);
+        CombatHUD.PopText(position + Vector3.up * 1f, "完美格挡", PopStyle.Perfect);
     }
 
     public static void Number(Vector3 position, float damage)

@@ -12,11 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Time lost shard
   m_EditorClassIdentifier: 
-  displayName: Time lost shard
-  description: 'Create a time shard before you dash.
-
-    (Inherits all upgrades
-    of Time shard Ability)'
+  displayName: '遗落时之碎片'
+  description: '冲刺前留下一枚时之碎片。 （继承「时之碎片」的全部升级）'
   icon: {fileID: 610253578, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2
   unlockedByDefault: 0

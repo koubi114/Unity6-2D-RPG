@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Healing wisp
   m_EditorClassIdentifier: 
-  displayName: Healing wisp
-  description: When time echo is killed by enemy, it releases a healing wisp that
+  displayName: '治愈之灵'
+  description: '时间残影被敌人击杀时，会释放一个朝你飘来的治愈之灵，接触后回复生命。'
     moves toward you and heals you on contact.
   icon: {fileID: -1830470593, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2

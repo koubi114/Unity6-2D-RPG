@@ -19,7 +19,7 @@ MonoBehaviour:
   dropChance: 65
   maxDropChance: 65
   craftRecipe: []
-  itemName: Portal Scroll
+  itemName: '传送卷轴'
   itemIcon: {fileID: 1186909203, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   itemType: 4
   maxStackSize: 20

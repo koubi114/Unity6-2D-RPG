@@ -16,7 +16,7 @@ MonoBehaviour:
   speaker: {fileID: 11400000, guid: ca34c7dbd73516c4f88685ff4da95a71, type: 2}
   textLine:
   - 
-  playerChoiceAnswer: Do you have a new job for me?
+  playerChoiceAnswer: '有新活儿给我吗？'
   choiceLines: []
-  actionLine: Sure, you take a look!
+  actionLine: '当然，你看看吧！'
   actionType: 3

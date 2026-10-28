@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Shards of time
   m_EditorClassIdentifier: 
-  displayName: Shards of time
-  description: Each enemy trapped in the time warp is struck by multiple time shards.
+  displayName: '时之碎片雨'
+  description: '被困在时间扭曲中的每个敌人都会被多枚碎片击中。'
   icon: {fileID: 1540406971, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 4
   unlockedByDefault: 0

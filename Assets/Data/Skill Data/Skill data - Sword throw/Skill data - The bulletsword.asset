@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - The bulletsword
   m_EditorClassIdentifier: 
-  displayName: The bulletsword
-  description: Launch a sword that flies forward, piercing through up to N enemies
+  displayName: '弹幕之剑'
+  description: '掷出的剑向前飞行，可穿透至多 N 名敌人。'
     in its path
   icon: {fileID: -1493271087, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2

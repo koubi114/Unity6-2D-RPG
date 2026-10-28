@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3c609357362ea41a64d7522bd7458f, type: 3}
   m_Name: Spaker - Merchant Bob
   m_EditorClassIdentifier: 
-  speakerName: Bob
+  speakerName: '鲍勃'
   speakerPortrait: {fileID: -664824709, guid: 474ae984bbadfe542ae0190550fd124f, type: 3}

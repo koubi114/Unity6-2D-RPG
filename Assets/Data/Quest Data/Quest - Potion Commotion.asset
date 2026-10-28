@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questSaveId: f1bb98f65cc03334d8b8644b77c4840f
   questType: 2
-  questName: Potion Commotion
-  description: Oi! I promised Martha some health potions, but I've got me hands full.
+  questName: '药水风波'
+  description: '喂！我答应了玛莎要送治疗药水，可我实在忙不过来。行行好，帮我取来交给我，我再转交。动作快点，她等急了会发火。'
     Be a gem and fetch em for me, would ye? Bring 'em to me - I'll pass 'em along.
     Be in a hurry tho, she gets cranky when I take too long with the help she really
     needs.
-  questGoal: '- Deliver health potions to Bob : '
+  questGoal: '- 把治疗药水交给鲍勃：'
   questTargetId: 
   requiredAmount: 4
   itemToDeliver: {fileID: 11400000, guid: 065f37ce5c41a6743872917707d13aef, type: 2}

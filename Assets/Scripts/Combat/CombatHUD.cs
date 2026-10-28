@@ -139,7 +139,7 @@ public class CombatHUD : MonoBehaviour
         playerLabel.rectTransform.pivot = new Vector2(0, 1);
         playerLabel.rectTransform.anchoredPosition = new Vector2(0, -10);
         playerLabel.rectTransform.sizeDelta = new Vector2(320, 20);
-        playerLabel.text = "POISE";
+        playerLabel.text = "韧性";
     }
 
     private void CreateEnemyWidget(Entity_Poise poise)
@@ -245,16 +245,16 @@ public class CombatHUD : MonoBehaviour
         playerBar.bankFill.rectTransform.sizeDelta = new Vector2(playerBar.width * bank01, 4);
         playerBar.bankFill.enabled = bank01 > .001f;
 
-        string stateText = "POISE " + Mathf.RoundToInt(playerPoise.CurrentPoise) + " / " + Mathf.RoundToInt(playerPoise.MaxPoise);
+        string stateText = "韧性 " + Mathf.RoundToInt(playerPoise.CurrentPoise) + " / " + Mathf.RoundToInt(playerPoise.MaxPoise);
         if (playerPoise.State == PoiseState.Immune)
-            stateText += "   IMMUNE";
+            stateText += "   免疫中";
 
         if (playerGuard == null)
             playerGuard = playerPoise.GetComponent<Entity_Guard>();
 
         string breakText = playerGuard != null
-            ? "BREAK +" + playerGuard.MultiplierBonus.ToString("0.00")
-            : "BREAK \u00d72.00";
+            ? "破韧加成 +" + playerGuard.MultiplierBonus.ToString("0.00")
+            : "破韧 \u00d72.00";
 
         playerLabel.text = stateText + "    " + breakText;
         playerLabel.color = playerPoise.IsImmune

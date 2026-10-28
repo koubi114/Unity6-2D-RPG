@@ -15,11 +15,10 @@ MonoBehaviour:
   dialogueGroupName: Merchant Bob
   speaker: {fileID: 11400000, guid: ca34c7dbd73516c4f88685ff4da95a71, type: 2}
   textLine:
-  - If this takes longer than a pint, I'm busy.
-  - Ah, good to see an old friend - though yer barley outta diapers. What can I get
-    ye?
-  - Joe took me tools again. I swear, I'll bury that bastard...
-  - If ye brake it, you buy it. If I break it... well, that's a traidition.
+  - '要是这事比喝一杯还慢，我可忙着呢。'
+  - '啊，见到老朋友真好——虽然你才刚不当娃娃。要点什么？'
+  - '乔又把我的工具顺走了。我发誓，我要把那混蛋埋了……'
+  - '弄坏了你就得买。我弄坏的……那叫传统。'
   actionLine: 
   actionType: 5
   choiceLines:

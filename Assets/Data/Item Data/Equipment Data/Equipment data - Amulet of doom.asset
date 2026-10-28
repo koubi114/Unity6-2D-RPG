@@ -19,7 +19,7 @@ MonoBehaviour:
   dropChance: 33.3
   maxDropChance: 65
   craftRecipe: []
-  itemName: Amulet of doom
+  itemName: '厄运护符'
   itemIcon: {fileID: 1697508904, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   itemType: 3
   maxStackSize: 1

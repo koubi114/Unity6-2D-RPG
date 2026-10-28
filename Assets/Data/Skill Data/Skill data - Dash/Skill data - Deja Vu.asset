@@ -12,11 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdfdfbc5df2c414e952a12e3fc10d6f, type: 3}
   m_Name: Skill data - Deja Vu
   m_EditorClassIdentifier: 
-  displayName: Deja Vu
-  description: 'Create a time echo on arrival.
-
-    (Inherits all upgrades of Time
-    echo Ability)'
+  displayName: '既视感'
+  description: '抵达时生成一个时间残影。 （继承「时间残影」的全部升级）'
   icon: {fileID: 1805549052, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 3
   unlockedByDefault: 0

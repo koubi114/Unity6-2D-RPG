@@ -13,12 +13,9 @@ MonoBehaviour:
   m_Name: Quest - It's Dangerous to Go Alone
   m_EditorClassIdentifier: 
   questSaveId: b5daaee0fa2ebbf43b3da3de6a038461
-  questName: It's Dangerous to Go Alone
-  description: 'Since you''re just startin'' your adventure, you''ll need somethin''
-    to train with. I bought a sword off some wierd fella - looked half mad, but the
-    blade was decent. Wait, where''d I put it? Agh, right! Forgot it at Joe''s. Go
-    talk to the blacksmith - he''s holdin'' onto weapon worthy of a hero like you. '
-  questGoal: '- Talk to Blacksmith Joe'
+  questName: '孤身犯险'
+  description: '你才刚开始冒险，总得有个东西练练手。我从一个怪人手里买了把剑——看着半疯，剑倒是好剑。等等，我放哪了？啊对，落在乔那儿了。去找那个铁匠，他替你保管着一把配得上英雄的武器。'
+  questGoal: '- 与铁匠乔对话'
   questTargetId: blacksmith_joe
   requiredAmount: 1
   rewardType: 0
