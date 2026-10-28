@@ -16,8 +16,6 @@ MonoBehaviour:
   questType: 0
   questName: '猎骨'
   description: '这里从前很清净，只有镐子和麦酒。如今满地骨头和麻烦。我本想自己收拾它们，可这膝盖不中用了。帮我把它们打回土里，行不？'
-    bother. I'd take care of 'em meself, but me knees ain't what they used to be.
-    Go knock a few of 'em back into dirt for me, will ye?
   questGoal: '- 消灭骷髅：'
   questTargetId: enemy_skeleton
   requiredAmount: 2

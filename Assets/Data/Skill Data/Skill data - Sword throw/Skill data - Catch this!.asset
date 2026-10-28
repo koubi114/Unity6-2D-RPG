@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: '接招！'
   description: '掷出长剑造成伤害，剑会附加元素状态。 同一时间只能存在一把。'
-    You can have only one active sword at a tme.
   icon: {fileID: -2048434906, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 1
   unlockedByDefault: 0

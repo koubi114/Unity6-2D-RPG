@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: '生命锚点'
   description: '与碎片交换位置时，生命值回到制造碎片时的数值。'
-    amount you had when the Time Shard was created
   icon: {fileID: -982730425, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 3
   unlockedByDefault: 0

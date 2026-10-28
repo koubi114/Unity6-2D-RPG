@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: '锯刃'
   description: '长剑化作风暴般的锯刃，持续 N 秒伤害附近敌人。'
-    for N seconds.
   icon: {fileID: -611442429, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2
   unlockedByDefault: 0

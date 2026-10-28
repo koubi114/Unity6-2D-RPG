@@ -16,9 +16,6 @@ MonoBehaviour:
   questType: 2
   questName: '药水风波'
   description: '喂！我答应了玛莎要送治疗药水，可我实在忙不过来。行行好，帮我取来交给我，我再转交。动作快点，她等急了会发火。'
-    Be a gem and fetch em for me, would ye? Bring 'em to me - I'll pass 'em along.
-    Be in a hurry tho, she gets cranky when I take too long with the help she really
-    needs.
   questGoal: '- 把治疗药水交给鲍勃：'
   questTargetId: 
   requiredAmount: 4

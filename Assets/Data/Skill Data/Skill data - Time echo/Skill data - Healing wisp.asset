@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: '治愈之灵'
   description: '时间残影被敌人击杀时，会释放一个朝你飘来的治愈之灵，接触后回复生命。'
-    moves toward you and heals you on contact.
   icon: {fileID: -1830470593, guid: 7ae0115109b4a6f42a4f7ad59397d09b, type: 3}
   cost: 2
   unlockedByDefault: 0
