@@ -52,6 +52,48 @@ public class Enemy : Entity
     public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
     public float GetBattleMoveSpeed() => battleMoveSpeed * activeSlowMultiplier;
 
+    private float appliedDifficulty = 1f;
+
+    protected override void Start()
+    {
+        base.Start();
+        StartCoroutine(ApplyDifficultyCo());
+    }
+
+    /// <summary>等存档把玩家等级读出来之后再套难度，否则第一帧一定是 1 级。</summary>
+    private System.Collections.IEnumerator ApplyDifficultyCo()
+    {
+        yield return null;
+        yield return null;
+        yield return null;
+
+        ApplyDifficulty(DifficultyManager.GetScale());
+    }
+
+    /// <summary>按全局难度缩放生命与伤害（同一套 modifier，重复调用会先清旧值）。</summary>
+    public void ApplyDifficulty(float scale)
+    {
+        if (stats == null || Mathf.Abs(scale - appliedDifficulty) < .001f)
+            return;
+
+        stats.resources.maxHealth.RemoveModifier("difficulty");
+        stats.offense.damage.RemoveModifier("difficulty");
+
+        float hpBase = stats.resources.maxHealth.GetValue();
+        float dmgBase = stats.offense.damage.GetValue();
+
+        float hpBonus = hpBase * (scale - 1f);
+        float dmgBonus = dmgBase * (scale - 1f);
+
+        stats.resources.maxHealth.AddModifier(hpBonus, "difficulty");
+        stats.offense.damage.AddModifier(dmgBonus, "difficulty");
+
+        health?.IncreaseHealth(hpBonus);
+        appliedDifficulty = scale;
+
+        Debug.Log($"[DIFF] {name} scale={scale:0.00} hp+{hpBonus:0} dmg+{dmgBonus:0.0}");
+    }
+
     protected override void Awake()
     {
         base.Awake();

@@ -43,6 +43,29 @@ public class UI_SkillTree : MonoBehaviour, ISaveable
 
     public bool EnoughSkillPoints(int cost) => skillPoints >= cost;
     public int SkillPoints => skillPoints;
+
+    /// <summary>是否已经把树上所有非默认技能都解锁了（难度曲线用）。</summary>
+    public bool AllSkillsUnlocked
+    {
+        get
+        {
+            var nodes = GetComponentsInChildren<UI_TreeNode>(true)
+                .Where(n => n.skillData != null && n.skillData.unlockedByDefault == false)
+                .ToArray();
+
+            return nodes.Length > 0 && nodes.All(n => n.isUnlocked);
+        }
+    }
+
+    /// <summary>技能树上最高的等级门槛（= 预期"学满技能"的等级）。</summary>
+    public int MaxRequiredLevel
+    {
+        get
+        {
+            var nodes = GetComponentsInChildren<UI_TreeNode>(true).Where(n => n.skillData != null).ToArray();
+            return nodes.Length > 0 ? Mathf.Max(1, nodes.Max(n => n.RequiredLevel)) : 1;
+        }
+    }
     public void RemoveSkillPoints(int cost)
     {
         skillPoints = skillPoints - cost;

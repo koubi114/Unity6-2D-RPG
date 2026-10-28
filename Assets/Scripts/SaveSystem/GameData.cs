@@ -35,6 +35,9 @@ public class GameData
     public int playerXp;
     public int playerXpToNext;
 
+    // 难度曲线：学满技能时的玩家等级（0 = 还没学满）
+    public int allSkillsUnlockLevel;
+
     public GameData()
     {
         inventory = new SerializableDictionary<string, int>();

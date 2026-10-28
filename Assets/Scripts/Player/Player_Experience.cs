@@ -66,6 +66,7 @@ public class Player_Experience : MonoBehaviour, ISaveable
         ApplyGains(1, heal: true);
         GrantSkillPoints(skillPointsPerLevel);
         PlayLevelUpFx();
+        DifficultyManager.Refresh(applyToExisting: true);
 
         CombatHUD.PopText(transform.position + Vector3.up * 1.7f,
             $"LEVEL UP  Lv {level}" + (skillPointsPerLevel > 0 ? $"  +{skillPointsPerLevel} SP" : ""), PopStyle.Break);

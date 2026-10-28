@@ -80,6 +80,9 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         connectHandler.UnlockConnectionImage(true);
 
         skillTree.skillManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData);
+
+        // 学满技能后难度开始追赶
+        DifficultyManager.Refresh(applyToExisting: true);
     }
 
     public void UnlockWithSaveData()
