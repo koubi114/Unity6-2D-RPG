@@ -77,12 +77,8 @@ public static class CombatFeel
         CameraShaker.Shake(finisher ? .38f : .26f, .16f);
         PlaySfx(SfxSettle);
 
-        string label = finisher ? "处决" : "结算";
-        string text = label + "  " + Mathf.RoundToInt(damage);
-        if (capped)
-            text += "  (上限)";
-
-        CombatHUD.PopText(pos, text, PopStyle.Settlement);
+        // 只显示像素大数字 + 感叹号，不再输出「结算 / 处决 / 上限」文字
+        CombatHUD.PopPixelNumber(pos, damage);
     }
 
     public static void Block(Vector3 position)

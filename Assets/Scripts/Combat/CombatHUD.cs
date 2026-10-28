@@ -57,6 +57,20 @@ public class CombatHUD : MonoBehaviour
 
     private readonly List<Pop> pops = new List<Pop>();
 
+    // 像素结算数字（只显示数字 + 感叹号）
+    private class PixelPop
+    {
+        public Image image;
+        public Sprite sprite;
+        public Texture2D texture;
+        public Vector3 worldPos;
+        public float life;
+        public float duration;
+        public float rise;
+    }
+
+    private readonly List<PixelPop> pixelPops = new List<PixelPop>();
+
     // ---------------------------------------------------------------- lifecycle
 
     public static void Register(Entity_Poise poise)
@@ -104,10 +118,16 @@ public class CombatHUD : MonoBehaviour
     }
 
     /// <summary>全屏闪光（升级 / 强力事件用），自动淡出。</summary>
-    public static void FlashScreen(Color color, float duration = .3f)
-    {
+    public static void FlashScreen(Color color, float duration = .3f)    {
         EnsureInstance();
         instance.StartCoroutine(instance.FlashScreenCo(color, duration));
+    }
+
+    /// <summary>衰竭结算：像素数字 + 感叹号，不显示任何文字。</summary>
+    public static void PopPixelNumber(Vector3 worldPos, float damage)
+    {
+        EnsureInstance();
+        instance.SpawnPixelPop(worldPos, Mathf.Max(0, Mathf.RoundToInt(damage)) + "!");
     }
 
     private Image screenFlash;
@@ -282,7 +302,175 @@ public class CombatHUD : MonoBehaviour
         UpdatePlayerBar();
         UpdateEnemyBars();
         UpdatePops();
+        UpdatePixelPops();
         UpdateLevelBar();
+    }
+
+    // ------------------------------------------------------- pixel settlement
+
+    private void SpawnPixelPop(Vector3 worldPos, string content)
+    {
+        const int pixelScale = 8;
+        Texture2D texture = CreatePixelNumberTexture(content);
+        var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+            new Vector2(.5f, .5f), 1f);
+
+        var rect = NewRect("PixelSettlement", root);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.zero;
+        rect.pivot = new Vector2(.5f, .5f);
+        rect.sizeDelta = new Vector2(texture.width * pixelScale, texture.height * pixelScale);
+
+        var image = rect.gameObject.AddComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+
+        pixelPops.Add(new PixelPop
+        {
+            image = image,
+            sprite = sprite,
+            texture = texture,
+            worldPos = worldPos,
+            life = 0,
+            duration = 1.35f,
+            rise = 105f
+        });
+    }
+
+    private static Texture2D CreatePixelNumberTexture(string content)
+    {
+        const int glyphWidth = 5;
+        const int glyphHeight = 7;
+        const int glyphGap = 1;
+        const int outline = 1;
+
+        int cellWidth = glyphWidth + glyphGap;
+        int width = content.Length * cellWidth + outline * 2;
+        int height = glyphHeight + outline * 2;
+
+        var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+
+        var clear = new Color32(0, 0, 0, 0);
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+                texture.SetPixel(x, y, clear);
+
+        bool[,] mask = new bool[width, height];
+
+        for (int i = 0; i < content.Length; i++)
+        {
+            string[] glyph = GetPixelGlyph(content[i]);
+            int originX = outline + i * cellWidth;
+
+            for (int row = 0; row < glyphHeight; row++)
+            {
+                for (int col = 0; col < glyphWidth; col++)
+                {
+                    if (glyph[row][col] != '1') continue;
+                    mask[originX + col, outline + (glyphHeight - 1 - row)] = true;
+                }
+            }
+        }
+
+        // 描边
+        var shadow = new Color32(40, 18, 4, 255);
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (mask[x, y]) continue;
+
+                bool near = false;
+                for (int oy = -outline; oy <= outline && !near; oy++)
+                {
+                    for (int ox = -outline; ox <= outline; ox++)
+                    {
+                        int nx = x + ox;
+                        int ny = y + oy;
+                        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+                        if (!mask[nx, ny]) continue;
+                        near = true;
+                        break;
+                    }
+                }
+
+                if (near)
+                    texture.SetPixel(x, y, shadow);
+            }
+        }
+
+        // 主体：上白下金
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (!mask[x, y]) continue;
+                bool top = y > height * .55f;
+                texture.SetPixel(x, y, top ? new Color32(255, 248, 186, 255) : new Color32(255, 186, 44, 255));
+            }
+        }
+
+        texture.Apply();
+        return texture;
+    }
+
+    private static string[] GetPixelGlyph(char value)
+    {
+        switch (value)
+        {
+            case '0': return new[] { "01110", "10001", "10011", "10101", "11001", "10001", "01110" };
+            case '1': return new[] { "00100", "01100", "00100", "00100", "00100", "00100", "01110" };
+            case '2': return new[] { "01110", "10001", "00001", "00010", "00100", "01000", "11111" };
+            case '3': return new[] { "11110", "00001", "00001", "01110", "00001", "00001", "11110" };
+            case '4': return new[] { "00010", "00110", "01010", "10010", "11111", "00010", "00010" };
+            case '5': return new[] { "11111", "10000", "10000", "11110", "00001", "00001", "11110" };
+            case '6': return new[] { "01110", "10000", "10000", "11110", "10001", "10001", "01110" };
+            case '7': return new[] { "11111", "00001", "00010", "00100", "01000", "01000", "01000" };
+            case '8': return new[] { "01110", "10001", "10001", "01110", "10001", "10001", "01110" };
+            case '9': return new[] { "01110", "10001", "10001", "01111", "00001", "00001", "01110" };
+            default: return new[] { "00100", "00100", "00100", "00100", "00100", "00000", "00100" };   // '!'
+        }
+    }
+
+    private void UpdatePixelPops()
+    {
+        Camera cam = Camera.main;
+
+        for (int i = pixelPops.Count - 1; i >= 0; i--)
+        {
+            var pop = pixelPops[i];
+            pop.life += Time.unscaledDeltaTime;
+            float t = pop.life / pop.duration;
+
+            if (t >= 1f || pop.image == null)
+            {
+                DestroyPixelPop(pop);
+                pixelPops.RemoveAt(i);
+                continue;
+            }
+
+            if (cam == null) continue;
+
+            Vector3 screen = cam.WorldToScreenPoint(pop.worldPos);
+            screen.y += pop.rise * Mathf.Sqrt(t);
+            pop.image.rectTransform.position = screen;
+
+            float bounce = 1f + Mathf.Sin(Mathf.Clamp01(t * 4f) * Mathf.PI * .5f) * .3f;
+            pop.image.rectTransform.localScale = Vector3.one * bounce;
+
+            Color color = pop.image.color;
+            color.a = t < .72f ? 1f : 1f - (t - .72f) / .28f;
+            pop.image.color = color;
+        }
+    }
+
+    private static void DestroyPixelPop(PixelPop pop)
+    {
+        if (pop.image != null) Destroy(pop.image.gameObject);
+        if (pop.sprite != null) Destroy(pop.sprite);
+        if (pop.texture != null) Destroy(pop.texture);
     }
 
     private void UpdateLevelBar()

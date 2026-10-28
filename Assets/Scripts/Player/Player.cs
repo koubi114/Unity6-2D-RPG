@@ -36,6 +36,12 @@ public class Player : Entity
     public Player_DomainExpansionState domainExpansionState { get; private set; }
     public Player_BlockState blockState { get; private set; }
 
+    private Entity_Guard guard;
+    private bool riposteRequested;
+
+    /// <summary>当前是否按着格挡（反击结束后用它决定回格挡还是回待机）。</summary>
+    public bool BlockHeld => guard != null && guard.IsGuarding;
+
     #endregion
 
     [Header("Attack details")]
@@ -95,6 +101,7 @@ public class Player : Entity
         swordThrowState = new Player_SwordThrowState(this, stateMachine, "swordThrow");
         domainExpansionState = new Player_DomainExpansionState(this, stateMachine, "jumpFall");
         blockState = new Player_BlockState(this, stateMachine, "counterAttack");
+        guard = GetComponent<Entity_Guard>();
     }
 
     protected override void Start()
@@ -133,6 +140,30 @@ public class Player : Entity
             return;
 
         stateMachine.ChangeState(groundDetected ? (EntityState)idleState : fallState);
+    }
+
+    /// <summary>
+    /// 完美格挡成功 → 立刻接一段反击动画（复用动画控制器里已有的 counterAttack_performed）。
+    /// 原来的 Q 键弹反已经移除，这个动作只由 Perfect Block 触发。
+    /// </summary>
+    public void PlayRiposte()
+    {
+        if (health != null && health.isDead)
+            return;
+
+        if (stateMachine.currentState == deadState)
+            return;
+
+        riposteRequested = true;
+        stateMachine.ChangeState(counterAttackState);
+    }
+
+    /// <summary>反击状态在 Enter 里消费这个标记，保证一定播 performed 版本。</summary>
+    public bool ConsumeRiposteRequest()
+    {
+        bool requested = riposteRequested;
+        riposteRequested = false;
+        return requested;
     }
 
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)

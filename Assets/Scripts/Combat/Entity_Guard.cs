@@ -136,6 +136,9 @@ public class Entity_Guard : MonoBehaviour
             HitStop.Trigger(info.heavy ? Mathf.Max(parryHitStop, .1f) : parryHitStop, .05f);
             Flash(new Color(1f, .95f, .55f), .18f);
 
+            // 完美格挡成功 → 接一段反击动画（原 Q 弹反的动作）
+            player?.PlayRiposte();
+
             return GuardOutcome.PerfectBlocked;
         }
 
