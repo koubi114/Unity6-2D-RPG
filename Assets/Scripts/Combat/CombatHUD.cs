@@ -25,6 +25,7 @@ public class CombatHUD : MonoBehaviour
     private TextMeshProUGUI playerLabel;
     private TextMeshProUGUI levelLabel;
     private BarWidget levelBar;
+    private UI_SkillTree skillTree;
 
     private class BarWidget
     {
@@ -261,7 +262,12 @@ public class CombatHUD : MonoBehaviour
             return;
         }
 
-        levelLabel.text = $"Lv {xp.Level}    XP {xp.CurrentXp}/{xp.XpToNext}";
+        if (skillTree == null)
+            skillTree = FindAnyObjectByType<UI_SkillTree>(FindObjectsInactive.Include);
+
+        string points = skillTree != null ? $"    SP {skillTree.SkillPoints}" : string.Empty;
+
+        levelLabel.text = $"Lv {xp.Level}    XP {xp.CurrentXp}/{xp.XpToNext}{points}";
         levelBar.poiseFill.fillAmount = xp.Progress;
     }
 

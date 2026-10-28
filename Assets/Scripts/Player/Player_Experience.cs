@@ -22,9 +22,14 @@ public class Player_Experience : MonoBehaviour, ISaveable
     [SerializeField] private int damagePerLevel = 1;
     [SerializeField] private float poisePerLevel = 2f;
 
+    [Header("Skill points")]
+    [Tooltip("每升一级给几点技能点（技能树里花）")]
+    [SerializeField] private int skillPointsPerLevel = 1;
+
     private Entity_Stats stats;
     private Entity_Health health;
     private Entity_Poise poise;
+    private UI_SkillTree skillTree;
 
     public int Level => level;
     public int CurrentXp => currentXp;
@@ -58,13 +63,33 @@ public class Player_Experience : MonoBehaviour, ISaveable
         xpToNext = Mathf.RoundToInt(xpToNext * xpGrowth);
 
         ApplyGains(1, heal: true);
+        GrantSkillPoints(skillPointsPerLevel);
 
-        CombatHUD.PopText(transform.position + Vector3.up * 1.7f, $"LEVEL UP  Lv {level}", PopStyle.Break);
+        CombatHUD.PopText(transform.position + Vector3.up * 1.7f,
+            $"LEVEL UP  Lv {level}" + (skillPointsPerLevel > 0 ? $"  +{skillPointsPerLevel} SP" : ""), PopStyle.Break);
 
         if (AudioManager.instance != null)
             AudioManager.instance.PlayGlobalSFX("checkpoint_activate");
 
-        Debug.Log($"[XP] level up -> {level} (hp+{healthPerLevel} dmg+{damagePerLevel} poise+{poisePerLevel})");
+        Debug.Log($"[XP] level up -> {level} (hp+{healthPerLevel} dmg+{damagePerLevel} poise+{poisePerLevel} sp+{skillPointsPerLevel})");
+    }
+
+    /// <summary>技能点是 UI_SkillTree 的序列化字段（已经有加减与存档），这里只是把升级接上去。</summary>
+    private void GrantSkillPoints(int points)
+    {
+        if (points <= 0)
+            return;
+
+        if (skillTree == null)
+            skillTree = FindAnyObjectByType<UI_SkillTree>(FindObjectsInactive.Include);
+
+        if (skillTree == null)
+        {
+            Debug.LogWarning("[XP] UI_SkillTree not found, skill point lost");
+            return;
+        }
+
+        skillTree.AddSkillPoints(points);
     }
 
     private void ApplyGains(int levels, bool heal)

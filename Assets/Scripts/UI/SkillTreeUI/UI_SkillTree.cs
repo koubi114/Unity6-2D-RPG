@@ -42,6 +42,7 @@ public class UI_SkillTree : MonoBehaviour, ISaveable
     }
 
     public bool EnoughSkillPoints(int cost) => skillPoints >= cost;
+    public int SkillPoints => skillPoints;
     public void RemoveSkillPoints(int cost)
     {
         skillPoints = skillPoints - cost;
