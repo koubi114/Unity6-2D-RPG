@@ -34,6 +34,13 @@ public class Enemy_BattleState : EnemyState
     {
         base.Update();
 
+        // 拴绳：自己跑出活动范围，或玩家跑到范围外 → 放弃追击（切回巡逻，会自动走回出生点）
+        if (enemy.IsBeyondLeash || (player != null && enemy.IsPlayerWithinLeash(player) == false))
+        {
+            stateMachine.ChangeState(enemy.moveState);
+            return;
+        }
+
         if (enemy.PlayerDetected())
         {
             UpdateTargetIfNeeded();

@@ -49,6 +49,49 @@ public class Enemy : Entity
     public Transform player { get; private set; }
     public float activeSlowMultiplier { get; private set; } = 1;
 
+    [Header("Leash（拴绳）")]
+    [Tooltip("离出生点的最大活动距离（米）。超出后会放弃追击并走回去。")]
+    public float leashRadius = 10f;
+    [Tooltip("勾上则完全不受拴绳限制（Boss 用；Bone Sovereign 会自动识别）")]
+    public bool ignoreLeash;
+    [Tooltip("超出拴绳后往回走的到达判定")]
+    public float leashReturnStopDistance = .6f;
+
+    /// <summary>出生点（Start 时记录），拴绳以它为圆心。</summary>
+    public Vector3 spawnPoint { get; private set; }
+    public bool hasSpawnPoint { get; private set; }
+
+    public float DistanceFromSpawn =>
+        hasSpawnPoint ? Mathf.Abs(transform.position.x - spawnPoint.x) : 0f;
+
+    /// <summary>是否已经跑出自己的活动范围。</summary>
+    public bool IsBeyondLeash => ignoreLeash == false && hasSpawnPoint && DistanceFromSpawn > leashRadius;
+
+    /// <summary>玩家是否在拴绳范围内 —— 不在就不主动开战。</summary>
+    public bool IsPlayerWithinLeash(Transform target)
+    {
+        if (ignoreLeash || hasSpawnPoint == false || target == null)
+            return true;
+
+        return Mathf.Abs(target.position.x - spawnPoint.x) <= leashRadius;
+    }
+
+    /// <summary>指向出生点的方向（-1 / 0 / 1）。</summary>
+    public int DirectionToSpawn
+    {
+        get
+        {
+            if (hasSpawnPoint == false)
+                return 0;
+
+            float delta = spawnPoint.x - transform.position.x;
+            if (Mathf.Abs(delta) < .05f)
+                return 0;
+
+            return delta > 0 ? 1 : -1;
+        }
+    }
+
     public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
     public float GetBattleMoveSpeed() => battleMoveSpeed * activeSlowMultiplier;
 
@@ -57,6 +100,16 @@ public class Enemy : Entity
     protected override void Start()
     {
         base.Start();
+
+        // 拴绳圆心 = 出生点。运行时生成的召唤物也以生成点为准。
+        spawnPoint = transform.position;
+        hasSpawnPoint = true;
+
+        // Boss 不吃拴绳：勾了 isBoss 的精英自动豁免
+        var eliteCombat = GetComponent<Enemy_EliteCombat>();
+        if (eliteCombat != null && eliteCombat.IsBoss)
+            ignoreLeash = true;
+
         StartCoroutine(ApplyDifficultyCo());
     }
 

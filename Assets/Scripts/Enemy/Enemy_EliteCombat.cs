@@ -99,6 +99,9 @@ public class Enemy_EliteCombat : MonoBehaviour
     public bool IsPatternRunning { get; private set; }
     public Pattern LastPattern => lastPattern;
 
+    /// <summary>Boss 不吃拴绳，Enemy.Start 会读这个标记。</summary>
+    public bool IsBoss => isBoss;
+
     /// <summary>BattleState 用它决定「现在能不能出手」。</summary>
     public bool CanAttack
     {
