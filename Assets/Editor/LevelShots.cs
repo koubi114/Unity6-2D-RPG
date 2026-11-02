@@ -17,8 +17,8 @@ public static class LevelShots
         EditorSceneManager.OpenScene("Assets/Scenes/Level_0.unity", OpenSceneMode.Single);
         Directory.CreateDirectory(OutDir);
 
-        Shot("level0-pit.png", new Vector3(58f, 0.2f, 0f), 4.2f);
-        Shot("level0-wide.png", new Vector3(42f, 1f, 0f), 10.5f);
+        Shot("level0-pit.png", new Vector3(61.5f, 0.2f, 0f), 5.6f);
+        Shot("level0-wide.png", new Vector3(46f, 1f, 0f), 12f);
         Shot("level0-line-zoom.png", new Vector3(35f, -4f, 0f), 5f);
 
         Debug.Log("[SHOT] DONE");
