@@ -35,3 +35,7 @@
 
 crashlytics-build.properties
 sysinfo.txt
+
+# Unity crash recovery (auto-generated)
+_Recovery/
+_Recovery.meta

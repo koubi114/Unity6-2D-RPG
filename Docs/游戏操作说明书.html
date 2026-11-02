@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《硬核行动 Hardcore Operation》游戏操作说明书</title>
+<style>
+  :root{
+    --ink:#1f1c1a; --ink-2:#4a443f; --ink-3:#7d746c;
+    --paper:#fbf9f5; --card:#ffffff; --line:#e3ddd3;
+    --rust:#a8402a; --rust-soft:#f6e9e3;
+    --teal:#1f6f63; --teal-soft:#e4f2ee;
+    --amber:#8a5a12; --amber-soft:#fbf0da;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:900px;margin:0 auto;padding:56px 48px 96px}
+  header.cover{
+    border-bottom:3px solid var(--ink); padding-bottom:28px; margin-bottom:40px;
+  }
+  .kicker{letter-spacing:.28em;font-size:12px;color:var(--ink-3);text-transform:uppercase}
+  h1{font-size:40px;line-height:1.25;margin:10px 0 6px;letter-spacing:.02em}
+  h1 small{display:block;font-size:15px;font-weight:400;color:var(--ink-2);letter-spacing:.06em;margin-top:8px}
+  .meta{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:18px}
+  h2{
+    font-size:23px;margin:52px 0 14px;padding-left:14px;border-left:5px solid var(--rust);
+    line-height:1.4;
+  }
+  h3{font-size:17px;margin:30px 0 10px;color:var(--ink)}
+  h4{font-size:15px;margin:20px 0 6px;color:var(--ink-2)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  code{
+    background:#f0ece4;border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:13px;font-family:Consolas,"Courier New",monospace;
+  }
+  table{border-collapse:collapse;width:100%;margin:14px 0 6px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f2ede4;font-weight:600;color:var(--ink)}
+  tbody tr:nth-child(even){background:#fcfaf6}
+  .k{display:inline-block;min-width:22px;text-align:center;padding:1px 7px;border:1px solid #cfc6b8;
+     border-bottom-width:2px;border-radius:5px;background:#fff;font-size:13px;font-weight:600;
+     font-family:Consolas,monospace;white-space:nowrap}
+  .note,.warn,.tip{border-radius:8px;padding:14px 16px;margin:16px 0;font-size:14.5px}
+  .note{background:var(--teal-soft);border-left:4px solid var(--teal)}
+  .warn{background:var(--rust-soft);border-left:4px solid var(--rust)}
+  .tip{background:var(--amber-soft);border-left:4px solid var(--amber)}
+  .note b,.warn b,.tip b{display:block;margin-bottom:4px}
+  .loop{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .step .n{font-size:11px;letter-spacing:.2em;color:var(--ink-3)}
+  .step .t{font-size:15px;font-weight:600;margin:4px 0 2px}
+  .step .d{font-size:13px;color:var(--ink-2);line-height:1.6}
+  .step.a{border-top:3px solid #9b9186}
+  .step.b{border-top:3px solid var(--amber)}
+  .step.c{border-top:3px solid var(--rust)}
+  .step.d{border-top:3px solid var(--teal)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h4{margin-top:0}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:26px 0 8px}
+  .toc ol{columns:2;column-gap:34px;margin:0;padding-left:20px}
+  .toc li{margin:5px 0;font-size:14.5px}
+  .toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted #c9c0b3}
+  .toc a:hover{color:var(--rust);border-color:var(--rust)}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-right:6px}
+  .tag.p{background:var(--rust-soft);color:var(--rust)}
+  .tag.d{background:var(--teal-soft);color:var(--teal)}
+  .tag.s{background:#eee9e0;color:var(--ink-2)}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+  @media print{
+    body{background:#fff}
+    .page{padding:0;max-width:none}
+    h2{page-break-after:avoid}
+    table,.card,.step{page-break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+  @media(max-width:720px){
+    .page{padding:32px 20px 64px}
+    h1{font-size:30px}
+    .toc ol{columns:1}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <div class="kicker">Player Handbook</div>
+  <h1>《硬核行动》<small>2D 动作 RPG · 操作说明书与战斗手册</small></h1>
+  <div class="meta">
+    <span>版本 2.0（含精英 / Boss / 等级成长 / 难度曲线）</span>
+    <span>引擎 Unity 6 · URP 2D</span>
+    <span>语言 简体中文</span>
+  </div>
+</header>
+
+<div class="toc">
+  <ol>
+    <li><a href="#features">游戏特色</a></li>
+    <li><a href="#quick">五分钟上手</a></li>
+    <li><a href="#keys">操作总表</a></li>
+    <li><a href="#hud">界面与状态条</a></li>
+    <li><a href="#combat">战斗系统详解</a></li>
+    <li><a href="#enemies">敌人图鉴与 Boss</a></li>
+    <li><a href="#progress">成长：经验、等级、技能点</a></li>
+    <li><a href="#difficulty">难度曲线</a></li>
+    <li><a href="#when">什么时候该做什么</a></li>
+    <li><a href="#world">探索与关卡</a></li>
+    <li><a href="#items">物品、装备与制作</a></li>
+    <li><a href="#quest">任务与对话</a></li>
+    <li><a href="#numbers">数值表</a></li>
+    <li><a href="#tips">进阶技巧</a></li>
+    <li><a href="#faq">常见问题</a></li>
+  </ol>
+</div>
+
+<h2 id="features">一、游戏特色</h2>
+
+<p>《硬核行动》的核心是<strong>把「你打了多少」和「你看到多少」拆成两件事</strong>：平时打怪血条几乎不动，一旦破韧，之前攒下的所有伤害会在衰竭结束的瞬间连本带利爆出来。围绕这一点，你还要面对会连招、会蓄力重击、会狂暴召唤的精英与 Boss。</p>
+
+<h3>1. 三段式战斗节奏：压制 → 喘息 → 爆发</h3>
+<p>每场战斗都在「我压着它打」和「我得先躲一下」之间切换。怪物不会格挡，你的进攻永远有效；真正的压力来自你自己的韧性条——挡得越多，你自己越接近破韧。</p>
+
+<h3>2. 延迟结算：攒一颗炸弹，然后一次引爆</h3>
+<p>破韧后怪物进入衰竭期，你打出的<strong>每一刀都进「银行」，血条纹丝不动</strong>。衰竭结束时，银行里的伤害乘以破韧倍率一次性结算。打的时候没感觉，结算那一下全还给你——这是整套系统的爽感来源。</p>
+
+<h3>3. 完美格挡是一种「投资」</h3>
+<p>完美格挡不只免伤：它给你<strong>累加</strong>的破韧倍率（每次 +0.25，最高 ×3.00），还会反削对方 30 点韧性。普通攻击的弹刀是清脆的「叮」，弹开蓄力重击是低沉的「铛」——听到「铛」说明你刚挡下了一记重击。</p>
+
+<h3>4. 精英有招式，Boss 有阶段</h3>
+<p>精英会用<strong>普攻 / 二连 / 三连 / 蓄力重击</strong>四种模块，出手频率低但每一套都要认真处理。Boss 在 30% 血时<strong>狂暴</strong>：出招变快、全身泛红，并召唤两只小怪、把震地变成两连震——这是整局最危险的一段。</p>
+
+<h3>5. 升级是真的有用</h3>
+<p>击杀给经验，升级加最大生命、伤害、韧性上限，还给<strong>技能点</strong>。技能树上的节点有等级门槛，学满全部技能之后，敌人的成长会反过来追你——见<a href="#difficulty">难度曲线</a>。</p>
+
+<h3>6. 类银河恶魔城式的探索</h3>
+<p>冲刺有无敌帧、可以蹬墙跳，地图之间有传送门与存档点。掉进地下竖井也不怕：底部留了两级台阶，贴墙用「左右脚互踩」的蹬墙跳就能爬回地面。</p>
+
+<h2 id="quick">二、五分钟上手</h2>
+
+<div class="grid2">
+  <div class="card">
+    <h4>你会做的第一件事</h4>
+    <p>主菜单选「开始游戏」→ 进入第一关（城镇）。先别急着冲，站在出生点熟悉三件事：<br>
+    <span class="k">A</span><span class="k">D</span> 走两步，<span class="k">空格</span> 跳一下，<span class="k">左键</span> 砍三刀。</p>
+  </div>
+  <div class="card">
+    <h4>你会犯的第一个错</h4>
+    <p>对着骷髅猛按左键。它血条掉得很慢，你会以为没打中——其实伤害都进了银行。抬头看它<strong>头顶那条韧性条</strong>，那才是真正在掉的东西。</p>
+  </div>
+</div>
+
+<div class="loop">
+  <div class="step a"><div class="n">STEP 1</div><div class="t">削韧</div><div class="d">普攻每下扣 12 点韧性。小怪只有 40，四刀就空。</div></div>
+  <div class="step b"><div class="n">STEP 2</div><div class="t">破韧</div><div class="d">韧性归零，倍率锁定（默认 ×2.0）。怪物瘫住，头顶条开始倒计时。</div></div>
+  <div class="step c"><div class="n">STEP 3</div><div class="t">衰竭</div><div class="d">小怪 3 秒 / 精英 5 秒 / Boss 6 秒，期间伤害全部进「银行」，血条不动。</div></div>
+  <div class="step d"><div class="n">STEP 4</div><div class="t">结算</div><div class="d">倒计时结束，血条猛地掉一大截，大数字弹出，顿帧 + 震屏。</div></div>
+</div>
+
+<div class="tip">
+  <b>新手最该记住的一句话</b>
+  打不动血不是 bug，是设计。你要盯的是<strong>头顶韧性条</strong>和<strong>暗红待结算条</strong>，不是血条。
+</div>
+
+<h2 id="keys">三、操作总表</h2>
+
+<h3>战斗</h3>
+<table>
+  <thead><tr><th style="width:150px">操作</th><th style="width:190px">按键</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>移动</td><td><span class="k">A</span> <span class="k">D</span></td><td>左右移动，角色自动转向。</td></tr>
+    <tr><td>跳跃</td><td><span class="k">空格</span></td><td>贴墙时跳跃会变成蹬墙跳；跳跃高度约 3 格。</td></tr>
+    <tr><td>冲刺</td><td><span class="k">左 Shift</span></td><td><strong>冲刺全程无敌</strong>，躲蓄力重击与震地的主力手段，有冷却。</td></tr>
+    <tr><td>普通攻击</td><td><span class="k">鼠标左键</span></td><td>三段连击，连按可接续；空中攻击为跳劈。</td></tr>
+    <tr><td>格挡</td><td><span class="k">鼠标右键</span></td><td>按住生效，减伤 70%。按下瞬间的 0.15 秒内被命中＝完美格挡。<br><span style="color:#7d746c">备用键：<span class="k">X</span> / <span class="k">左Ctrl</span></span></td></tr>
+    <tr><td>完美格挡（弹刀）</td><td>右键时机</td><td>不是独立按键：在对方刀刃落下前 0.15 秒内按下格挡即可。弹普通招是「叮」，弹蓄力重击是「铛」；弹成功后角色会<strong>自动接一段反击动作</strong>。</td></tr>
+    <tr><td>飞剑</td><td><span class="k">V</span></td><td>投掷武器，命中会附加元素状态，有冷却。</td></tr>
+    <tr><td>碎片 / 残影</td><td><span class="k">E</span></td><td>释放已解锁的时之碎片或时间残影。</td></tr>
+    <tr><td>领域展开</td><td><span class="k">R</span></td><td>大招，创造减速领域，冷却较长。</td></tr>
+    <tr><td>处决</td><td><span class="k">Z</span> / <span class="k">鼠标中键</span></td><td><strong>只对衰竭中的敌人有效</strong>，提前引爆银行并追加伤害。</td></tr>
+  </tbody>
+</table>
+
+<h3>界面与交互</h3>
+<table>
+  <thead><tr><th style="width:150px">操作</th><th style="width:190px">按键</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>互动</td><td><span class="k">F</span></td><td>和 NPC 对话、使用传送门 / 传送点。<br><span style="color:#7d746c">地上的物品走上去自动拾取；存档点走进去自动点燃。</span></td></tr>
+    <tr><td>快速道具</td><td><span class="k">1</span> <span class="k">2</span></td><td>使用快捷栏里的消耗品（药水等）。</td></tr>
+    <tr><td>背包 / 角色</td><td><span class="k">C</span></td><td>查看属性、装备、背包，并切换快捷道具。</td></tr>
+    <tr><td>技能树</td><td><span class="k">L</span></td><td>消耗技能点解锁与升级技能；节点有等级门槛。</td></tr>
+    <tr><td>菜单 / 选项</td><td><span class="k">Esc</span></td><td>音量、画面、返回主菜单、保存并退出。</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>调试键（课程遗留，正式游玩用不到）</b>
+  <span class="k">K</span> 触发掉落、<span class="k">Z</span> 刷新商店（在商人附近）、<span class="k">N</span> 自杀。这些只用于测试。
+</div>
+
+<h2 id="hud">四、界面与状态条</h2>
+
+<table>
+  <thead><tr><th style="width:200px">界面元素</th><th>怎么读</th></tr></thead>
+  <tbody>
+    <tr><td>左上角 生命条</td><td>你的血量，初始 150。</td></tr>
+    <tr><td>生命条下方 等级 / 经验</td><td><code>Lv N   XP a/b   SP n</code>：当前等级、本级经验进度、可用技能点；下面那条青色细条就是经验条。</td></tr>
+    <tr><td>韧性条</td><td><strong>你自己的韧性</strong>，满 80。挡攻击、被命中都会掉；掉到 0 你会被破韧（重伤 + 硬直）。</td></tr>
+    <tr><td>韧性条右侧「破韧加成」</td><td>完美格挡攒下的倍率，例如 <code>+0.50</code> 表示下一次破韧按 ×2.50 结算。</td></tr>
+    <tr><td>怪物头顶的条</td><td><strong>它的韧性条，也是衰竭条。</strong>小怪 40 / 精英 90 / Boss 120。变蓝并缩短 = 正在衰竭，走完就结算。</td></tr>
+    <tr><td>韧性条下方暗红细条</td><td><strong>待结算预览条</strong>：银行里攒了多少伤害。</td></tr>
+    <tr><td>白色小数字 / 金色大数字</td><td>普通命中伤害 / 破韧与结算的提示。</td></tr>
+    <tr><td>左上角淡金色小字</td><td>格挡冷却图标（盾牌 + 秒数），冷却中无法再格挡。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="combat">五、战斗系统详解</h2>
+
+<h3>5.1 韧性（Poise）</h3>
+<p>每个单位都有一条韧性值，被攻击时按攻击的「削韧值」扣减。停止受击一段时间后自动回复。</p>
+<ul>
+  <li><strong>韧性没空</strong>：伤害正常、即时结算，飘白色小数字。</li>
+  <li><strong>韧性归零</strong>：触发破韧，倍率锁定，进入衰竭。</li>
+</ul>
+
+<h3>5.2 破韧 → 衰竭 → 结算</h3>
+<table>
+  <thead><tr><th style="width:120px">阶段</th><th>怪物（你打它）</th><th>你（它打你）</th></tr></thead>
+  <tbody>
+    <tr><td>持续时间</td><td>小怪 3 秒 / 精英 5 秒 / Boss 6 秒</td><td><strong>没有窗口</strong>，只有破韧那一下</td></tr>
+    <tr><td>期间伤害</td><td>全部存入银行，血条不动</td><td>不累积</td></tr>
+    <tr><td>结算公式</td><td>银行 × 破韧倍率</td><td>该次伤害 × 1.5</td></tr>
+    <tr><td>结算后</td><td>韧性回满 + 免疫（小怪 1.5 秒 / 精英 2.5 秒 / Boss 3 秒）</td><td>硬直 1.2 秒 + 免疫 4 秒</td></tr>
+    <tr><td>安全阀</td><td>精英单次结算 ≤ 50% 最大生命；Boss ≤ 1/3</td><td>—</td></tr>
+    <tr><td>结算表现</td><td colspan="2">屏幕上弹出<strong>像素风大数字 + 感叹号</strong>（例：<code>75!</code>），不再有「结算 / 处决 / 上限」之类的文字标签</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>为什么精英打起来「打不动」</b>
+  精英 150 血、单次结算上限 50%（75 血），Boss 300 血、上限 1/3（100 血）。所以它们至少要<strong>两轮 / 三轮破韧</strong>才会倒——这是刻意设计的节奏，不是数值 bug。
+</div>
+
+<h3>5.3 格挡与完美格挡</h3>
+<table>
+  <thead><tr><th style="width:120px">类型</th><th>触发条件</th><th>受到伤害</th><th>对方韧性</th><th>自身韧性</th><th>附加</th></tr></thead>
+  <tbody>
+    <tr><td><strong>普通格挡</strong></td><td>按住右键</td><td>−70%</td><td>−8</td><td>−6</td><td>蓝色闪光，「格挡」飘字</td></tr>
+    <tr><td><strong>完美格挡</strong></td><td>按下右键后 0.15 秒内被命中</td><td>−100%</td><td>−30</td><td>−1</td><td>对方硬直 0.4 秒、<strong>破韧倍率 +0.25</strong>、金色闪光 + 顿帧、打铁声、<strong>自动接反击动作</strong></td></tr>
+  </tbody>
+</table>
+
+<p>完美格挡成功后角色会立刻打出一记<strong>反击</strong>（沿用原本弹反的动画）。如果这时候你还按着格挡键，反击结束后会自动回到格挡姿势，可以继续架；松开则回到待机。</p>
+
+<p>完美格挡的两种音效：普通招式是脆亮的<strong>「叮」</strong>；挡下<strong>蓄力重击 / 震地</strong>时是低沉的<strong>「铛」</strong>，同时震屏和顿帧都会更重。</p>
+
+<div class="warn">
+  <b>龟着打是不成立的</b>
+  每次格挡自身也要掉 6 点韧性。连续硬挡约 6~7 秒你就会先破韧。格挡是「换节奏」，不是无敌。
+</div>
+
+<h3>5.4 处决（Finisher）</h3>
+<p>敌人处于衰竭期时按 <span class="k">Z</span> 或 <span class="k">鼠标中键</span>，会把银行里攒下的伤害按额外加成提前引爆。衰竭快结束、或确定能收人头时用。</p>
+
+<h3>5.5 攻击类别</h3>
+<p>技能可以在数据里选类别，影响伤害与削韧：</p>
+<table>
+  <thead><tr><th style="width:140px">类别</th><th>伤害</th><th>削韧</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td>标准 Standard</td><td>×1.0</td><td>×1.0</td><td>通用</td></tr>
+    <tr><td>削韧型 PoiseBreak</td><td>×0.6</td><td>×2.0</td><td>快速打瘫，为衰竭期做铺垫</td></tr>
+    <tr><td>输出型 Damage</td><td>×1.5</td><td>×0.5</td><td>衰竭期内灌伤害</td></tr>
+    <tr><td>处决 Finisher</td><td colspan="2">只在衰竭期生效</td><td>收尾</td></tr>
+  </tbody>
+</table>
+
+<h2 id="enemies">六、敌人图鉴与 Boss</h2>
+
+<h3>6.1 骷髅（小怪）</h3>
+<table>
+  <tbody>
+    <tr><th style="width:150px">生命</th><td>25</td></tr>
+    <tr><th>伤害</th><td>20 / 刀</td></tr>
+    <tr><th>韧性</th><td>40（普攻 4 刀破）</td></tr>
+    <tr><th>打法</th><td>两三刀就能杀，但别被围。它们不会格挡，进攻永远有效。</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 精英 Bone Warden（桥尾，必打）</h3>
+<table>
+  <tbody>
+    <tr><th style="width:150px">生命 / 伤害</th><td>150 / 35</td></tr>
+    <tr><th>韧性 / 衰竭</th><td>90（8~9 刀破）/ 5 秒 / 单次结算上限 50%（75）</td></tr>
+    <tr><th>招式</th><td>普攻一段、二连、三连、蓄力重击（起手慢放 0.55 秒，伤害 ×1.8）</td></tr>
+    <tr><th>特点</th><td>机动性弱、出手频率低（每套之后 2.4~3.6 秒冷却）、没有远程；你贴到它背后它会转身</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Boss Bone Sovereign（密室，300 血）</h3>
+<table>
+  <tbody>
+    <tr><th style="width:150px">生命 / 伤害</th><td>300 / 40</td></tr>
+    <tr><th>韧性 / 衰竭</th><td>120（10 刀破）/ 6 秒 / 单次结算上限 1/3（100）</td></tr>
+    <tr><th>常规招式</th><td>同精英，另加「三连 → 蓄力震地」：震地是脚底扁范围，<strong>跳起来可以躲</strong>，命中约 56 伤害</td></tr>
+    <tr><th>狂暴（30% 血）</th><td>全身泛红、出招冷却 ×0.55、移速 ×1.3，<strong>召唤两只骷髅</strong>，震地变成<strong>两连震</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  <b>Boss 战节奏</b>
+  一阶段稳着打：破韧 → 衰竭期灌伤害 → 结算。血量到 30% 时会先狂暴（有冲击波和红光提示），
+  这时候优先处理召唤出来的小怪，震地靠<strong>跳</strong>躲，不要在原地硬挡——两连震会把你打穿。
+</div>
+
+<h2 id="progress">七、成长：经验、等级、技能点</h2>
+
+<h3>7.1 经验来源</h3>
+<table>
+  <thead><tr><th style="width:200px">敌人</th><th>经验</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>骷髅</td><td>10</td><td>数量最多，是主要经验来源</td></tr>
+    <tr><td>精英 Bone Warden</td><td>80</td><td></td></tr>
+    <tr><td>Boss Bone Sovereign</td><td>250</td><td>加上狂暴召唤的小怪，一场 Boss 战收益很高</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 升级收益</h3>
+<table>
+  <thead><tr><th style="width:200px">项目</th><th>每级</th></tr></thead>
+  <tbody>
+    <tr><td>最大生命</td><td>+10（并立刻回复这 10 点）</td></tr>
+    <tr><td>伤害</td><td>+1</td></tr>
+    <tr><td>韧性上限</td><td>+2</td></tr>
+    <tr><td>技能点</td><td>+1</td></tr>
+  </tbody>
+</table>
+
+<p>升级时屏幕会闪一下金光、脚下扩散三圈光环，并飘出 <code>LEVEL UP  Lv N  +1 SP</code>。</p>
+
+<h3>7.3 经验曲线</h3>
+<p>每级所需经验 = 上一级 × 1.12，起始 20 点：</p>
+<table>
+  <thead><tr><th>等级</th><th>1→2</th><th>2→3</th><th>3→4</th><th>4→5</th><th>5→6</th><th>6→7</th><th>7→8</th><th>8→9</th><th>9→10</th></tr></thead>
+  <tbody>
+    <tr><td>需要</td><td>20</td><td>22</td><td>25</td><td>28</td><td>31</td><td>35</td><td>39</td><td>44</td><td>49</td></tr>
+  </tbody>
+</table>
+<p>按现有内容（三关共约 560 经验），一周目大约能打到 <strong>Lv14</strong>。</p>
+
+<h3>7.4 技能树与等级门槛</h3>
+<p>技能点来自升级（初始也有 10 点）。技能树节点按消耗设置等级门槛：</p>
+<table>
+  <thead><tr><th style="width:160px">技能点消耗</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5 及以上</th></tr></thead>
+  <tbody>
+    <tr><td>需要等级</td><td>Lv1</td><td>Lv3</td><td>Lv5</td><td>Lv7</td><td>Lv9</td></tr>
+  </tbody>
+</table>
+<p>等级不够时点击节点会飘出「需要 Lv N」。<strong>把整棵树点满</strong>是难度曲线的一个关键节点（见下一章）。</p>
+
+<h2 id="difficulty">八、难度曲线</h2>
+
+<p>怪物会随你的等级变强，但不是线性地越来越难：</p>
+
+<pre style="background:#f0ece4;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;overflow:auto"><code>怪物强度 = 1 + (玩家等级 − 1) × 5%
+         + （若已学满全部技能）(玩家等级 − 学满等级) × 9%
+         最后夹在 0.95 ~ 2.5 倍之间</code></pre>
+
+<table>
+  <thead><tr><th>玩家等级</th><th>1</th><th>5</th><th>7（学满）</th><th>10</th><th>14</th><th>20 及以后</th></tr></thead>
+  <tbody>
+    <tr><td>怪物强度</td><td>1.00×</td><td>1.20×</td><td>1.30×</td><td>1.72×</td><td>2.28×</td><td>2.50×（封顶）</td></tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>学满技能之前</strong>：你每级 +10 血、+1 伤害，还可能点新技能；怪物只 +5%/级 → 相对难度<strong>缓慢下降</strong>。</li>
+  <li><strong>学满技能之后</strong>：你的成长只剩等级，怪物变成 +14%/级（5% + 追赶 9%）→ 相对难度<strong>缓慢上升</strong>。</li>
+  <li><strong>到 2.5 倍就停</strong>，不会无限滚雪球。</li>
+</ul>
+
+<div class="note">
+  <b>「学满等级」是怎么算的</b>
+  以你真正把技能树点满的那一级为准，并写进存档。所以哪怕你 12 级才点满，追赶也是从 12 级开始，
+  不会出现「刚点满突然变难」的断层。
+</div>
+
+<h2 id="when">九、什么时候该做什么</h2>
+
+<table>
+  <thead><tr><th style="width:220px">局面</th><th>该做什么</th></tr></thead>
+  <tbody>
+    <tr><td>对面韧性条快空</td><td>别急着交大招。先想好衰竭期怎么把伤害灌满，再破韧。</td></tr>
+    <tr><td>已经破韧、正在衰竭</td><td>把所有输出砸进去。血条不动是正常的，看暗红银行条在涨就对了。</td></tr>
+    <tr><td>衰竭只剩 1 秒</td><td>按 <span class="k">Z</span> 处决提前引爆，避免它回满韧性后白打。</td></tr>
+    <tr><td>精英起手慢放（蓄力重击）</td><td>这一下可以用完美格挡接（会响「铛」），也可以直接冲刺穿过去。</td></tr>
+    <tr><td>Boss 脚下泛起冲击波</td><td><strong>跳</strong>。震地是贴地判定，跳起来就躲掉了。</td></tr>
+    <tr><td>Boss 血量到 30%</td><td>先清召唤出来的两只小怪，再回头处理 Boss；狂暴后它的连段会明显变快。</td></tr>
+    <tr><td>自己韧性见底</td><td>拉开距离让它自然回复，别在原地继续硬挡——你先破韧会比它更惨。</td></tr>
+    <tr><td>掉进地下竖井</td><td>走到竖井底部两级台阶上，跳起来贴住墙，用蹬墙跳左右互踩往上爬。</td></tr>
+    <tr><td>升级了</td><td>打开技能树（<span class="k">L</span>）把技能点花掉，学会的技能才是真正的战力。</td></tr>
+  </tbody>
+</table>
+
+<h2 id="world">十、探索与关卡</h2>
+
+<h3>10.1 三张地图</h3>
+<table>
+  <thead><tr><th style="width:150px">地图</th><th>内容</th><th>出口</th></tr></thead>
+  <tbody>
+    <tr><td>城镇（Level_0）</td><td>商人、铁匠、宝箱、练习用骷髅；从左边一路打到最右</td><td>地图最右端 x≈63.5</td></tr>
+    <tr><td>城堡（LeveL_1）</td><td>13 只骷髅 + 精英 Bone Warden + Boss Bone Sovereign；有高低差平台与可探索的地下竖井</td><td>地图最右端 x≈95.5</td></tr>
+    <tr><td>最深处（LeveL_2）</td><td>最后一关</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>出口在地图最右边</b>
+  关卡切换是「走到最右端的传送点」触发的。如果你在城堡里没见到怪，说明还没走到底——现在出口已经挪到最右边，
+  不会再出现「走到一半被传去下一关」。
+</div>
+
+<h3>10.2 城堡的高低差</h3>
+<p>走廊与桥面上有 2 格高的平台、4 格高的上层，单级跳跃高度约 3 格，所以都能跳上去。走上层可以绕开一部分小怪，也方便找宝箱。</p>
+
+<h3>10.3 掉进地下怎么办</h3>
+<p>出生点右边的坑会通到地下房间。底部留了两级石阶：</p>
+<ol>
+  <li>跳到石阶上（第二级顶面离墙面下沿只差 1 格）</li>
+  <li>起跳时<strong>朝墙方向推</strong>，贴住墙会进入缓降</li>
+  <li>按跳跃蹬向对面墙，左右互踩一路往上</li>
+</ol>
+
+<h2 id="items">十一、物品、装备与制作</h2>
+<ul>
+  <li><strong>拾取</strong>：走到物品上自动拾取；宝箱要用攻击打开。</li>
+  <li><strong>装备</strong>：在角色界面（<span class="k">C</span>）换武器/护甲，属性面板会立刻更新。</li>
+  <li><strong>制作</strong>：铁匠处消耗材料打造武器；材料从怪物掉落与宝箱获得。</li>
+  <li><strong>商店</strong>：商人处买卖物品，也可用 <span class="k">Z</span> 刷新商品（调试用）。</li>
+  <li><strong>消耗品</strong>：药水等放进 <span class="k">1</span> <span class="k">2</span> 快捷栏，按数字键使用。</li>
+</ul>
+
+<h2 id="quest">十二、任务与对话</h2>
+<ul>
+  <li>靠近 NPC 按 <span class="k">F</span> 对话，选项用鼠标点。</li>
+  <li>任务有「收集物品」「击杀」「交付」三类；完成回城找对应 NPC 交任务拿奖励。</li>
+  <li>「猎骨」是击杀类任务的典型：杀够数量后回商人处交付，会拿到经验与物品。</li>
+</ul>
+
+<h2 id="numbers">十三、数值表</h2>
+
+<h3>13.1 玩家</h3>
+<table>
+  <thead><tr><th>属性</th><th>数值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>初始生命</td><td>150</td><td>每级 +10</td></tr>
+    <tr><td>初始伤害</td><td>10</td><td>每级 +1，受武器与技能加成</td></tr>
+    <tr><td>普攻削韧</td><td>12</td><td>技能可改为 ×2 或 ×0.5</td></tr>
+    <tr><td>韧性</td><td>80</td><td>每级 +2；破韧后硬直 1.2 秒、免疫 4 秒</td></tr>
+    <tr><td>跳跃高度</td><td>≈3 格</td><td>蹬墙跳竖直速度更高</td></tr>
+    <tr><td>移速 / 冲刺</td><td>8 / 20</td><td>冲刺有无敌帧</td></tr>
+  </tbody>
+</table>
+
+<h3>13.2 敌人</h3>
+<table>
+  <thead><tr><th>敌人</th><th>生命</th><th>伤害</th><th>韧性</th><th>衰竭</th><th>结算上限</th><th>经验</th></tr></thead>
+  <tbody>
+    <tr><td>骷髅</td><td>25</td><td>20</td><td>40</td><td>3 秒</td><td>无</td><td>10</td></tr>
+    <tr><td>精英 Bone Warden</td><td>150</td><td>35</td><td>90</td><td>5 秒</td><td>50%（75）</td><td>80</td></tr>
+    <tr><td>Boss Bone Sovereign</td><td>300</td><td>40</td><td>120</td><td>6 秒</td><td>1/3（100）</td><td>250</td></tr>
+  </tbody>
+</table>
+
+<h3>13.3 破韧倍率</h3>
+<table>
+  <thead><tr><th>来源</th><th>效果</th></tr></thead>
+  <tbody>
+    <tr><td>基础</td><td>×2.00</td></tr>
+    <tr><td>每次完美格挡</td><td>+0.25，最多 +1.00（即 ×3.00）</td></tr>
+    <tr><td>破韧时锁定</td><td>衰竭期间倍率不再变化，结算按锁定值算</td></tr>
+  </tbody>
+</table>
+
+<h3>13.4 难度缩放</h3>
+<table>
+  <thead><tr><th>项目</th><th>数值</th></tr></thead>
+  <tbody>
+    <tr><td>每级成长</td><td>+5% 敌人生命与伤害</td></tr>
+    <tr><td>学满技能后追加</td><td>+9% / 级</td></tr>
+    <tr><td>上下限</td><td>0.95× ~ 2.5×</td></tr>
+  </tbody>
+</table>
+
+<h2 id="tips">十四、进阶技巧</h2>
+<ol>
+  <li><strong>破韧前先攒倍率</strong>：两次完美格挡把倍率从 ×2.0 抬到 ×2.5，同样一刀银行，结算差 25%。</li>
+  <li><strong>衰竭期先打削韧型技能</strong>？没必要——衰竭期不吃削韧，直接上输出型技能（×1.5 伤害）。</li>
+  <li><strong>处决留着收尾</strong>：银行越满，处决的 ×1.25 越值钱。</li>
+  <li><strong>精英的蓄力重击是「送倍率」</strong>：起手慢放很显眼，熟练后专门等它这一下弹「铛」。</li>
+  <li><strong>Boss 狂暴优先清小怪</strong>：两只骷髅会打断你的节奏，而且和 Boss 的攻击叠在一起非常疼。</li>
+  <li><strong>升级优先点技能树</strong>：技能点不花就等于没成长；等级门槛到了就点。</li>
+  <li><strong>别在低血量硬挡</strong>：格挡也掉韧性，破韧的硬直往往比那一下伤害更致命。</li>
+</ol>
+
+<h2 id="faq">十五、常见问题</h2>
+
+<h4>Q：怪物的血条几乎不动，是不是没打中？</h4>
+<p>不是。没破韧时伤害照常扣，但数字小；破韧后伤害进银行，血条不动是设计。看头顶韧性条和暗红条。</p>
+
+<h4>Q：为什么精英要打两三管血？</h4>
+<p>精英单次结算上限 50%、Boss 是 1/3，所以至少要两轮 / 三轮破韧。这是节奏设计。</p>
+
+<h4>Q：完美格挡的「叮」和「铛」有什么区别？</h4>
+<p>「铛」代表你弹开的是蓄力重击 / 震地这类重招，震屏与顿帧更重，削韧也更高。</p>
+
+<h4>Q：掉到地下爬不上来？</h4>
+<p>走到竖井底部两级台阶上，跳起来贴墙，然后左右蹬墙就能上去（见 10.3）。</p>
+
+<h4>Q：怪怎么突然变强了？</h4>
+<p>这是难度曲线：怪物会按你的等级 +5%/级 成长，学满技能后追加 +9%/级，最高 2.5 倍封顶。</p>
+
+<h4>Q：升级了但没变强？</h4>
+<p>等级给的是生命 / 伤害 / 韧性 / 技能点。技能点要自己去技能树（<span class="k">L</span>）花掉。</p>
+
+<h4>Q：存档在哪？</h4>
+<p>换场景与退出时自动保存。主菜单会显示当前存档的等级、经验与金币。</p>
+
+<footer>
+  《硬核行动》· 操作说明书 v2.0 · 基于 Unity 6 URP 2D 工程实际数值整理。<br>
+  数值会随平衡调整变化，以游戏内为准。
+</footer>
+
+</div>
+</body>
+</html>
