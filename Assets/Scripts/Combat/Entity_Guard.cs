@@ -26,12 +26,19 @@ public class Entity_Guard : MonoBehaviour
     [SerializeField] private float maxMultiplierBonus = 1f;
     [SerializeField] private float parryHitStop = .07f;
 
+    [Header("Riposte damage（反击真实伤害）")]
+    [Tooltip("反击伤害 = 玩家基础伤害 × 该倍数 + 目标最大韧性 × 韧性系数")]
+    [SerializeField] private float riposteDamageMultiplier = 3f;
+    [Tooltip("按目标最大韧性缩放：小怪 40 / 精英 90 / Boss 120 各自吃到对应比例")]
+    [SerializeField] private float ripostePoiseScale = .6f;
+
     [Header("Animation / VFX")]
     [Tooltip("格挡时显示护盾光环")]
     [SerializeField] private bool showBlockShield = true;
 
     private Entity_Poise poise;
     private Player player;
+    private Entity_Stats stats;
     private SpriteRenderer[] sprites;
     private SpriteRenderer shield;
     private Coroutine flashCo;
@@ -52,6 +59,7 @@ public class Entity_Guard : MonoBehaviour
     {
         poise = GetComponent<Entity_Poise>();
         player = GetComponent<Player>();
+        stats = GetComponent<Entity_Stats>();
         sprites = GetComponentsInChildren<SpriteRenderer>();
 
         if (showBlockShield)
@@ -128,6 +136,10 @@ public class Entity_Guard : MonoBehaviour
             // 把倍率攒起来：每次 +0.25，上限 +1.00（×2.00 → ×3.00）
             MultiplierBonus = Mathf.Clamp(MultiplierBonus + parryMultiplierGain, 0f, maxMultiplierBonus);
 
+            // 反击伤害：真实伤害，不吃护甲、不吃结算上限。
+            // 这是完美格挡的主要输出收益 —— 否则倍率会被「单次结算上限」吃掉（Boss 尤其明显）。
+            ApplyRiposteDamage(info.dealer, attackerPoise);
+
             // 已经打崩了就走衰竭，不需要额外硬直
             if (attackerBroke == false)
                 ApplyStagger(info.dealer, parryEnemyStagger);
@@ -162,6 +174,31 @@ public class Entity_Guard : MonoBehaviour
         Enemy enemy = attacker.GetComponent<Enemy>();
         if (enemy != null)
             enemy.EnterExhaustion(Mathf.Max(duration, .2f));
+    }
+
+    /// <summary>
+    /// 完美格挡的反击伤害 = 玩家基础伤害 × 倍数 + 目标最大韧性 × 系数。
+    /// 直接走 ReduceHealth（真实伤害）：不吃护甲、不进银行、不触发削韧、不受结算上限约束。
+    /// </summary>
+    private void ApplyRiposteDamage(Transform attacker, Entity_Poise attackerPoise)
+    {
+        if (attacker == null)
+            return;
+
+        float baseDamage = stats != null ? stats.GetBaseDamage() : 0f;
+        float riposte = baseDamage * riposteDamageMultiplier;
+        if (attackerPoise != null)
+            riposte += attackerPoise.MaxPoise * ripostePoiseScale;
+
+        if (riposte <= 0f)
+            return;
+
+        Entity_Health attackerHealth = attacker.GetComponent<Entity_Health>();
+        if (attackerHealth == null || attackerHealth.isDead)
+            return;
+
+        attackerHealth.ReduceHealth(riposte);
+        CombatFeel.Number(attacker.position + Vector3.up * .9f, riposte);
     }
 
     // ------------------------------------------------------------------ shield

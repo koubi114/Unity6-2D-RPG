@@ -1224,6 +1224,8 @@ MonoBehaviour:
   parryMultiplierGain: 0.25
   maxMultiplierBonus: 1
   parryHitStop: 0.07
+  riposteDamageMultiplier: 3
+  ripostePoiseScale: 0.6
   showBlockShield: 1
 --- !u!114 &8899001122334402
 MonoBehaviour:
