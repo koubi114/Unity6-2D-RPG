@@ -58,7 +58,9 @@ public class GameManager : MonoBehaviour, ISaveable
         yield return null;
 
 
-        while (dataLoaded == false)
+        // 兜底：新场景里没有 SaveManager（例如结算页）时不要卡死在黑屏
+        int waits = 0;
+        while (dataLoaded == false && waits++ < 240)
         {
             yield return null;
         }
@@ -159,6 +161,22 @@ public class GameManager : MonoBehaviour, ISaveable
 
         if (currentScene == "MainMenu")
             return;
+
+        // 结算场景没有玩家：不取位置，并把「上次玩的场景」退回第一关，
+        // 这样通关后点「开始游戏」是从头再走一遍，而不是又落回门口再触发一次结局。
+        if (currentScene == "Ending")
+        {
+            data.lastScenePlayed = "Level_0";
+            data.lastPlayerPosition = Vector3.zero;
+            dataLoaded = false;
+            return;
+        }
+
+        if (Player.instance == null)
+        {
+            dataLoaded = false;
+            return;
+        }
 
         data.lastPlayerPosition = Player.instance.transform.position;
         data.lastScenePlayed = currentScene;
