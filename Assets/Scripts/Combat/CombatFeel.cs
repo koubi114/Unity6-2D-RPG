@@ -51,6 +51,8 @@ public static class CombatFeel
 
     public static void PoiseBreak(Entity_Poise poise, float multiplier)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         Vector3 pos = poise.transform.position + Vector3.up * 1.1f;
 
         HitStop.Trigger(.08f, .05f);
@@ -61,6 +63,8 @@ public static class CombatFeel
 
     public static void PlayerPoiseBreak(Entity_Poise poise, float damage)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         Vector3 pos = poise.transform.position + Vector3.up * 1.2f;
 
         HitStop.Trigger(.09f, .05f);
@@ -71,6 +75,8 @@ public static class CombatFeel
 
     public static void Settlement(Entity_Poise poise, float damage, float multiplier, bool capped, bool finisher)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         Vector3 pos = poise.transform.position + Vector3.up * 1.1f;
 
         HitStop.Trigger(finisher ? .14f : .1f, .02f);
@@ -83,6 +89,8 @@ public static class CombatFeel
 
     public static void Block(Vector3 position)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         CameraShaker.Shake(.1f, .06f);
         PlaySfx(SfxBlock);
         CombatHUD.PopText(position + Vector3.up * .9f, "格挡", PopStyle.Block);
@@ -90,6 +98,8 @@ public static class CombatFeel
 
     public static void PerfectBlock(Vector3 position, bool heavy = false)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         if (heavy)
         {
             CameraShaker.Shake(.32f, .2f);
@@ -105,6 +115,8 @@ public static class CombatFeel
 
     public static void Number(Vector3 position, float damage)
     {
+        if (!Application.isPlaying) return; // 表现层只在运行时播（EditMode 测试不建临时 HUD）
+
         if (damage <= 0) return;
         CombatHUD.PopText(position, Mathf.RoundToInt(damage).ToString(), PopStyle.Normal);
     }

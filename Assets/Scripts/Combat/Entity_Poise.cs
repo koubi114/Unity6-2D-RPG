@@ -105,7 +105,13 @@ public class Entity_Poise : MonoBehaviour
 
     private void OnDestroy() => CombatHUD.Unregister(this);
 
-    private void Update()
+    private void Update() => Tick(Time.deltaTime);
+
+    /// <summary>
+    /// 推进状态计时。运行时由 Update 传 Time.deltaTime；
+    /// 测试可以直接给固定步长，保证「3 秒衰竭」这类规则能在 EditMode 里确定性验证。
+    /// </summary>
+    public void Tick(float deltaTime)
     {
         if (health != null && health.isDead)
             return;
@@ -113,13 +119,13 @@ public class Entity_Poise : MonoBehaviour
         switch (state)
         {
             case PoiseState.Exhausted:
-                stateTimer -= Time.deltaTime;
+                stateTimer -= deltaTime;
                 if (stateTimer <= 0)
                     Settle();
                 break;
 
             case PoiseState.Immune:
-                stateTimer -= Time.deltaTime;
+                stateTimer -= deltaTime;
                 if (stateTimer <= 0)
                 {
                     state = PoiseState.Stable;
@@ -129,21 +135,21 @@ public class Entity_Poise : MonoBehaviour
                 break;
 
             case PoiseState.Stable:
-                Regenerate();
+                Regenerate(deltaTime);
                 break;
         }
     }
 
-    private void Regenerate()
+    private void Regenerate(float deltaTime)
     {
         if (currentPoise >= maxPoise)
             return;
 
-        regenTimer -= Time.deltaTime;
+        regenTimer -= deltaTime;
         if (regenTimer > 0)
             return;
 
-        currentPoise = Mathf.Min(maxPoise, currentPoise + poiseRegenRate * Time.deltaTime);
+        currentPoise = Mathf.Min(maxPoise, currentPoise + poiseRegenRate * deltaTime);
         RaiseChanged();
     }
 

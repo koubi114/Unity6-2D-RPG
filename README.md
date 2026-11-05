@@ -86,6 +86,26 @@
 
 ---
 
+## 测试
+
+EditMode 单元测试在 `Assets/Tests/Editor/`。这个工程没有给运行时代码建 asmdef，测试程序集无法反向引用 `Assembly-CSharp`，所以测试直接编译进预定义的 `Assembly-CSharp-Editor`（`Editor` 文件夹、不会进包）。
+
+```bash
+Unity.exe -batchmode -runTests -testPlatform EditMode ^
+  -testResults test-results.xml -projectPath "<工程目录>"
+```
+
+当前 **10 条，全部通过**（约 0.12 秒）：
+
+| 文件 | 覆盖 |
+|---|---|
+| `PoiseRulesTests`（8） | 小怪 40 韧四下破韧、衰竭期伤害进银行不结算、银行 × 倍率一次性结算、结算后韧性回满+免疫期内不吃削韧、玩家破韧 ×1.5 且无银行、处决只在衰竭期可用、完美格挡倍率上限 3.0 且破韧沿用、韧性 3 秒延迟后按 4/秒回复且不超上限 |
+| `SaveDataTests`（2） | 明文与 XOR 两种模式往返后关键字段一致；坏档读回 `null` 且不抛异常 |
+
+时间推进走 `Entity_Poise.Tick(deltaTime)` 而不是 `Time.deltaTime`，所以断言的「3 秒衰竭」是确定的，不会随帧率抖。`CombatFeel` 的表现层在非 play 模式直接返回，测试不会顺手建出临时 HUD。
+
+---
+
 ## 目录结构
 
 ```
