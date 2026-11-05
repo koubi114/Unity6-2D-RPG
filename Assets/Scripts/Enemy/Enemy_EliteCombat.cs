@@ -102,6 +102,12 @@ public class Enemy_EliteCombat : MonoBehaviour
     /// <summary>Boss 不吃拴绳，Enemy.Start 会读这个标记。</summary>
     public bool IsBoss => isBoss;
 
+    /// <summary>血量降到阈值后进入狂暴（只触发一次）。Boss 专属血条读它来决定要不要放狂暴特效。</summary>
+    public bool IsEnraged => enraged;
+
+    /// <summary>狂暴触发的血量比例，供 UI 做阈值刻度。</summary>
+    public float EnrageHealthPercent => enrageHealthPercent;
+
     /// <summary>BattleState 用它决定「现在能不能出手」。</summary>
     public bool CanAttack
     {
