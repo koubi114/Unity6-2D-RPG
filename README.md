@@ -88,21 +88,29 @@
 
 ## 测试
 
-EditMode 单元测试在 `Assets/Tests/Editor/`。这个工程没有给运行时代码建 asmdef，测试程序集无法反向引用 `Assembly-CSharp`，所以测试直接编译进预定义的 `Assembly-CSharp-Editor`（`Editor` 文件夹、不会进包）。
+两套，共 **12 条，全部通过**：EditMode 约 0.12 秒，PlayMode 约 23 秒。
 
 ```bash
-Unity.exe -batchmode -runTests -testPlatform EditMode ^
-  -testResults test-results.xml -projectPath "<工程目录>"
+Unity.exe -batchmode -runTests -testPlatform EditMode  -testResults ed.xml -projectPath "<工程目录>"
+Unity.exe -batchmode -runTests -testPlatform PlayMode -testResults pm.xml -projectPath "<工程目录>"
 ```
 
-当前 **10 条，全部通过**（约 0.12 秒）：
+程序集怎么摆：
 
-| 文件 | 覆盖 |
-|---|---|
-| `PoiseRulesTests`（8） | 小怪 40 韧四下破韧、衰竭期伤害进银行不结算、银行 × 倍率一次性结算、结算后韧性回满+免疫期内不吃削韧、玩家破韧 ×1.5 且无银行、处决只在衰竭期可用、完美格挡倍率上限 3.0 且破韧沿用、韧性 3 秒延迟后按 4/秒回复且不超上限 |
-| `SaveDataTests`（2） | 明文与 XOR 两种模式往返后关键字段一致；坏档读回 `null` 且不抛异常 |
+- 运行时代码在 `Assets/Scripts/HardcoreAction.asmdef`，输入包装（`PlayerInputSet`）在 `Assets/InputSystem/HardcoreAction.Input.asmdef`。给运行时代码建 asmdef 是为了让 PlayMode 测试能引用游戏类型——Unity 的 asmdef 不能反向引用预定义的 `Assembly-CSharp`。
+- EditMode 测试留在预定义的 `Assembly-CSharp-Editor`（`Assets/Tests/Editor/`，无需 asmdef，也不会进包）。
+- PlayMode 测试有自己的 `Tests.PlayMode.asmdef`（`Assets/Tests/PlayMode/`），引用 `HardcoreAction`。
 
-时间推进走 `Entity_Poise.Tick(deltaTime)` 而不是 `Time.deltaTime`，所以断言的「3 秒衰竭」是确定的，不会随帧率抖。`CombatFeel` 的表现层在非 play 模式直接返回，测试不会顺手建出临时 HUD。
+| 用例 | 程序集 | 覆盖 |
+|---|---|---|
+| `PoiseRulesTests`（8） | EditMode | 小怪 40 韧四下破韧、衰竭期伤害进银行不结算、银行 × 倍率一次性结算、结算后韧性回满+免疫期内不吃削韧、玩家破韧 ×1.5 且无银行、处决只在衰竭期可用、完美格挡倍率上限 3.0 且破韧沿用、韧性 3 秒延迟后按 4/秒回复且不超上限 |
+| `SaveDataTests`（2） | EditMode | 明文与 XOR 两种模式往返后关键字段一致；坏档读回 `null` 且不抛异常 |
+| `井口下井_杀Boss开门_进入结算` | PlayMode | 加载 `LeveL_2` → 走进井口掉进地下大厅 → Boss 未死时门锁着 → 杀 Boss 门解封 → 走进通关门切到 `Ending` |
+| `Boss血条_靠近出现_满血不狂暴_两成血进狂暴` | PlayMode | 站到 Boss 面前血条淡入；满血不狂暴；掉到 25% 后 `IsRaging` 为真 |
+
+EditMode 的时间推进走 `Entity_Poise.Tick(deltaTime)` 而不是 `Time.deltaTime`，所以断言的「3 秒衰竭」是确定的，不会随帧率抖。`CombatFeel` 的表现层在非 play 模式直接返回，测试不会顺手建出临时 HUD。
+
+两条 PlayMode 用例会加载真实场景并推进存档，fixture 在 `OneTimeSetUp` 把玩家存档挪成 `.testbak`、`OneTimeTearDown` 放回，跑测试不会覆盖你的进度。
 
 ---
 
@@ -111,15 +119,17 @@ Unity.exe -batchmode -runTests -testPlatform EditMode ^
 ```
 Assets/
 ├── Scenes/           Level_0 · LeveL_1 · LeveL_2 · Ending · MainMenu · SampleScene
-├── Scripts/
+├── Scripts/          HardcoreAction.asmdef（运行时程序集）
 │   ├── Combat/       韧性 · 格挡 · 处决 · 结算表现 · 战斗 HUD   ← 自研核心
 │   ├── Player/       状态机（含格挡/反击/技能状态）
 │   ├── Enemy/        敌人基类 · 精英导演 · 状态机（含衰竭/受击）
 │   ├── Entity/       生命 · 属性 · 战斗 · 掉落 · 特效 · 音效
-│   ├── UI/           背包 · 制作 · 商店 · 任务 · 对话 · 技能树
+│   ├── UI/           背包 · 制作 · 商店 · 任务 · 对话 · 技能树 · Boss 血条
 │   ├── SkillSystem/  24 个技能对象与升级数据
 │   ├── InventorySystem/ · SaveSystem/ · StateMachine/
 │   └── Data/         所有 ScriptableObject 定义
+├── InputSystem/     HardcoreAction.Input.asmdef（PlayerInputSet 生成代码）
+├── Tests/           Editor/（EditMode 10 条，预定义程序集）· PlayMode/（2 条，自带 asmdef）
 ├── Data/            物品 / 技能 / 任务 / 对话 / 音频数据库（62 个 SO 资产）
 ├── Prefab/          Player · Enemy_Skeleton · Canvas · 各级管理器
 ├── Audio/           合成占位音（原始课程不含音频素材）
