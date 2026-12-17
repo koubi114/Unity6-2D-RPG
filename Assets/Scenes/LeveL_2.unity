@@ -68739,7 +68739,7 @@ MonoBehaviour:
   primaryWallCheck: {fileID: 1548667552}
   secondaryWallCheck: {fileID: 0}
   questTargetId: enemy_skeleton
-  experienceReward: 10
+  experienceReward: 250
   battleMoveSpeed: 1.6
   attackDistance: 2.1
   battleTimeDuration: 8

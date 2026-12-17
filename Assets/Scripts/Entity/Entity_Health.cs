@@ -168,6 +168,11 @@ public class Entity_Health : MonoBehaviour, IDamageable
 
     public void ReduceHealth(float damage)
     {
+        // 已经死了就不再吃伤害：持续伤害（燃烧）与破韧结算会绕过 TakeDamage 的守卫，
+        // 不挡的话每次都再走一遍 Die()，经验与掉落会被重复发放。
+        if (isDead)
+            return;
+
         currentHealth = currentHealth - damage;
 
         entityVfx?.PlayOnDamageVfx();
@@ -179,6 +184,10 @@ public class Entity_Health : MonoBehaviour, IDamageable
 
     protected virtual void Die()
     {
+        // 幂等：一次死亡只结算一次（经验、掉落、死亡状态）。
+        if (isDead)
+            return;
+
         isDead = true;
         entity?.EntityDeath();
         dropManager?.DropItems();

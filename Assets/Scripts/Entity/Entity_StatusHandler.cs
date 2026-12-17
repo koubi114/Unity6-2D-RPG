@@ -105,6 +105,10 @@ public class Entity_StatusHandler : MonoBehaviour
 
         for (int i = 0; i < tickCount; i++)
         {
+            // 目标已经死了就停掉残留的燃烧，别继续在尸体上跳伤害与特效
+            if (entityHeath.isDead)
+                yield break;
+
             entityHeath.ReduceHealth(damagePerTick);
             yield return new WaitForSeconds(tickInterval);
         }

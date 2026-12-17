@@ -2036,6 +2036,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4713152696882292745, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
+      propertyPath: experienceReward
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 8899001122334400, guid: bf4305a5f17a41745ac68d0ebde48a14, type: 3}
       propertyPath: maxPoise
       value: 90
